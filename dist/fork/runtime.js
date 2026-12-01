@@ -59,13 +59,18 @@
   if(document.querySelector('#demo-wallet'))return Promise.resolve();
   return new Promise(resolve=>{
    const previous=document.activeElement,dialog=document.createElement('dialog');
-   dialog.id='demo-wallet';dialog.className='demo-wallet';
-   dialog.innerHTML='<form method="dialog"><button class="demo-close" aria-label="Close wallet dialog">×</button><span class="demo-eyebrow">AXIORA · DEMO</span><h2>Room to explore.</h2><p>Connect a demo wallet to try the terminal, staking, and engine fuel.</p><div class="demo-wallet-balance"><span>Demo USDC</span><strong>$10,000</strong><span>Demo $AXR</span><strong>1,000,000</strong></div><button type="button" class="demo-connect">Connect demo wallet</button><small>Browser-local balances. No wallet signature or real funds.</small></form>';
+   dialog.id='demo-wallet';dialog.className='demo-wallet wallet-picker';
+   dialog.setAttribute('aria-labelledby','wallet-title');dialog.setAttribute('aria-describedby','wallet-description');
+   const connected=model.snapshot().connected;
+   dialog.innerHTML='<form method="dialog"><button class="demo-close" aria-label="Close wallet dialog" value="cancel">&times;</button><img class="wallet-brand" src="/brand/axiora-mark.svg" alt="AXIORA" width="54" height="54"><h2 id="wallet-title">Connect to AXIORA</h2><p id="wallet-description">Choose a wallet style for your demo session.</p><div class="wallet-providers"><button type="button" class="wallet-provider" data-provider="MetaMask"><img src="/brand/metamask.svg" width="28" height="28" alt=""><span>MetaMask</span><small>Demo</small></button><button type="button" class="wallet-provider" data-provider="Phantom"><img src="/brand/phantom.svg" width="28" height="28" alt=""><span>Phantom</span><small>Demo</small></button><button type="button" class="wallet-provider" data-provider="Other wallets"><span class="wallet-other" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M15 10h6v5h-6a2.5 2.5 0 0 1 0-5Z"/></svg></span><span>Other wallets</span><small>Demo</small></button></div><p class="wallet-session" id="wallet-session"></p><button class="wallet-disconnect" type="button">Disconnect wallet</button><small class="wallet-disclaimer">Demo connection only. No wallet extension, signature, or real funds. AXR CA: coming soon.</small></form>';
+   dialog.querySelector('#wallet-session').textContent=connected?'Demo session '+model.user.slice(0,8)+'...'+model.user.slice(-6):'Browser-local session';
+   dialog.querySelector('.wallet-disconnect').hidden=!connected;
    document.body.append(dialog);
    const close=()=>{dialog.remove();previous?.focus();resolve();};
    dialog.addEventListener('close',close,{once:true});
-   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
-   dialog.querySelector('.demo-connect').addEventListener('click',()=>{model.connect();dialog.close();});
+   dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close();});
+   for(const button of dialog.querySelectorAll('[data-provider]'))button.addEventListener('click',()=>{model.connect();dialog.close();});
+   dialog.querySelector('.wallet-disconnect').addEventListener('click',()=>{model.disconnect();dialog.close();});
    dialog.showModal();
   });
  }
@@ -90,6 +95,7 @@
  setInterval(()=>{try{model.settle();}catch(e){error=e.message;notify();}},10000);
  // Static route documents keep each route's captured server component payload intact.
  document.addEventListener('click',e=>{
+  if(e.target.closest?.('[data-connect-wallet]')){e.preventDefault();run('connect',showConnect);return;}
   const a=e.target.closest?.('a[href]');if(!a)return;
   const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
   if(u.pathname.startsWith('/p/')){e.preventDefault();e.stopImmediatePropagation();showPosition(u.pathname);return;}

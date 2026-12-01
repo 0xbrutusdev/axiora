@@ -5,10 +5,10 @@ export function brand(source, file) {
  source=source.replaceAll('/brand/yutori-mark-ink.png','/brand/axiora-mark.svg').replaceAll('/brand/cyanotype.html','/brand/flow.html');
  source=source.replaceAll('yutori_trade','axiorfi').replaceAll('https://yutori.trade','https://axiorafi.xyz').replaceAll('yutori.xyz','axiorafi.xyz');
  source=source.replace(/\byutori\b/g,'AXIORA').replace(/\bYUTORI\b/g,'AXIORA').replace(/\bYTR\b/g,'AXR');
- source=source.replaceAll('CA: soon','CA: not published').replaceAll('Indigo print background','AXIORA emerald fog and flowing ribbons');
+ source=source.replaceAll('CA: soon','CA: coming soon').replaceAll('Indigo print background','AXIORA emerald fog and flowing ribbons');
  source=source.replaceAll('Buy $AXR','Launch updates');
  source=source.replace(/let U=w\.default\.env\.NEXT_PUBLIC_BUY_YTR_URL\?\?""/, 'let U="https://x.com/axiorfi"');
- source=source.replace('onClick:()=>{navigator.clipboard.writeText(o.addresses.token),r(!0),setTimeout(()=>r(!1),1500)},children:n?"Copied":"Copy CA"','disabled:!0,children:"CA not published"');
+ source=source.replace('onClick:()=>{navigator.clipboard.writeText(o.addresses.token),r(!0),setTimeout(()=>r(!1),1500)},children:n?"Copied":"Copy CA"','disabled:!0,children:"CA: coming soon"');
  // The original reference palette appears in CSS variables and canvas configuration.
  for(const [from,to] of [['#f4e6cf','#f4f3e9'],['#192e49','#103c2d'],['#193044','#103c2d'],['#a8432a','#237747'],['#0e1f33','#061d16']]) source=source.replaceAll(from,to);
  if(file.endsWith('.html')) {
