@@ -45,18 +45,18 @@ a[href*="github.com"]{display:none!important}
 @media(max-width:600px){#hero.ax-hero{min-height:680px;max-height:960px}.ax-hero-copy{top:auto;bottom:125px;left:7%;right:7%;width:auto;transform:none}#hero .ax-hero-eyebrow{font-size:12px;margin-bottom:16px}#hero.ax-hero #hero-title{font-size:clamp(60px,14vw,84px);line-height:.98}#hero .ax-hero-summary{font-size:16px;margin:20px 0 22px}.ax-hero-actions{font-size:14px;gap:22px}.ax-trade-button{min-height:46px;padding:0 24px}.ax-market-strip{left:7%;right:7%;bottom:36px;gap:13px;font-size:12px}.ax-market-label{font-size:10px;max-width:70px}.ax-market-group{gap:23px;padding-right:23px}.ax-intro-mark{width:74vw}}
 @media(prefers-reduced-motion:reduce){.ax-market-track,.ax-intro-mark{animation:none}.ax-trade-button:hover{transform:none}}
 
-/* Wallet surface follows AXIORA's ivory fog and emerald ribbons. */
-.wallet-picker{background:radial-gradient(ellipse at 100% 0%,#d1ebbd 0%,transparent 53%),radial-gradient(ellipse at 0% 100%,#e0eed4,transparent 58%),linear-gradient(145deg,#f8f8ef,#edf3e6);color:#163f2d;border:1px solid #60845245;border-radius:20px;box-shadow:0 28px 100px #092b3040;isolation:isolate;color-scheme:light;padding:34px 20px 24px}
-.wallet-picker::before{content:'';position:absolute;top:-104px;right:-170px;width:460px;height:220px;border-radius:50%;border:1px solid #4d9b4c25;box-shadow:0 18px 0 -1px #bcdfa040,0 40px 0 -1px #c5e5ab35;transform:rotate(-25deg);pointer-events:none;z-index:-1}
-.wallet-picker::backdrop{background:#123d2e66;backdrop-filter:blur(7px)}
-.wallet-picker .wallet-brand{margin-bottom:20px;filter:drop-shadow(0 6px 12px #295e3020)}
-.wallet-picker h2{color:#174a30;font-size:23px;margin:0 0 25px}
-.wallet-picker .demo-close{color:#5d775e}.wallet-picker .demo-close:hover{color:#174a30;background:#c9dfba66}
-.wallet-picker .wallet-provider{color:#19432e;background:#fbfcf1c9;border-color:#587b4433;box-shadow:0 2px 6px #18432b05}
-.wallet-picker .wallet-provider:hover{background:#e2efd5;border-color:#609a4c99;box-shadow:0 4px 14px #18432b10}
-.wallet-picker .wallet-provider>small{color:#567343}.wallet-picker .wallet-other{background:#dce9d0;color:#3e6742}
-.wallet-picker .wallet-disconnect{color:#4b6b4d;margin-top:16px;padding-bottom:0}.wallet-picker .wallet-disconnect:hover{color:#16482e}
-.wallet-picker button:focus-visible{outline:2px solid #2e7c42;outline-offset:3px}
+/* Wallet surface uses AXIORA's deeper emerald primary palette. */
+.wallet-picker{background:radial-gradient(ellipse at 100% 0%,#336849 0%,transparent 60%),linear-gradient(145deg,#20533b,#143d2d);color:#f0f5e8;border:1px solid #a6cfaa4d;border-radius:20px;box-shadow:0 28px 100px #061c2259;isolation:isolate;color-scheme:dark;padding:34px 20px 24px;overflow-x:hidden;overflow-y:auto;box-sizing:border-box}
+.wallet-picker::before{content:'';position:absolute;inset:0 0 auto;height:145px;border-radius:0 0 70% 40%;background:linear-gradient(145deg,transparent 30%,#b4e69012);pointer-events:none;z-index:-1}
+.wallet-picker::backdrop{background:#08261999;backdrop-filter:blur(7px)}
+.wallet-picker .wallet-brand{margin-bottom:20px;filter:drop-shadow(0 6px 12px #061c2233)}
+.wallet-picker h2{color:#f0f5e8;font-size:23px;margin:0 0 25px}
+.wallet-picker .demo-close{color:#bfd2bd}.wallet-picker .demo-close:hover{color:#f2fae9;background:#acd28c20}
+.wallet-picker .wallet-provider{color:#f0f5e8;background:#103b2ccc;border-color:#a6cfaa4d;box-shadow:0 2px 6px #061c2212;min-width:0;box-sizing:border-box}
+.wallet-picker .wallet-provider:hover{background:#285b3f;border-color:#bfdca099;box-shadow:0 4px 14px #061c2226}
+.wallet-picker .wallet-other{background:#3a6547;color:#e3eedb}
+.wallet-picker .wallet-disconnect{color:#c3d6ba;margin-top:16px;padding-bottom:0}.wallet-picker .wallet-disconnect:hover{color:#f0f5e8}
+.wallet-picker button:focus-visible{outline:2px solid #c6e5ad;outline-offset:3px}
 
 /* A still closing image: no marquee, reveal animation, or background iframe. */
 .ax-static-footer{position:relative;min-height:640px;height:85svh;max-height:900px;overflow:hidden;isolation:isolate;background:#e1ecd5;color:#103c2d}
