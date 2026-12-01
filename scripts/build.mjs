@@ -1,5 +1,6 @@
 import {cp,mkdir,readFile,writeFile,readdir,stat} from 'node:fs/promises';
 import path from 'node:path';
+import {buildDocs} from './docs-page.mjs';
 const root=path.resolve('dist');
 await mkdir(root,{recursive:true});
 await cp('reference/dist',root,{recursive:true});
@@ -8,6 +9,7 @@ await cp('data','dist/data',{recursive:true});
 for(const name of ['demo-model.js','runtime.js','fork.css','landing.css','landing.js','sculpture.js','mark.svg','brand.css'])await cp(`src/${name}`,`dist/fork/${name}`);
 await cp('src/fonts','dist/fork/fonts',{recursive:true});
 await cp('src/typography.css','dist/fork/typography.css');
+for(const name of ['docs.css','docs.js'])await cp(`src/${name}`,`dist/fork/${name}`);
 await mkdir('dist/fork/vendor',{recursive:true});
 for(const [from,to] of [['three/build/three.module.js','three.js'],['three/build/three.core.js','three.core.js'],['gsap/dist/gsap.min.js','gsap.js'],['gsap/dist/ScrollTrigger.min.js','ScrollTrigger.js'],['lenis/dist/lenis.js','lenis.js']])await cp(`node_modules/${from}`,`dist/fork/vendor/${to}`);
 const seed={};for(const name of ['markets','health','treasury','stats','capture'])seed[name]=JSON.parse(await readFile(`data/${name}.json`,'utf8'));
@@ -43,5 +45,6 @@ for(const file of await walk(root)){
 }
 if(hooks!==1||balances!==1)throw Error(`Expected one engine and balance patch; got ${hooks}, ${balances}`);
 await writeFile('dist/index.html',await readFile('src/landing.html','utf8'));
+await writeFile('dist/docs/index.html',buildDocs(await readFile('reference/dist/docs/index.html','utf8'),seed.treasury));
 await writeFile('dist/_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n');
 console.log(`Built five routes, ${seed.markets.data.length} markets, isolated engine, and captured animations.`);

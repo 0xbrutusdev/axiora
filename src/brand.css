@@ -1,1 +1,37 @@
 @font-face{font-family:KyrionInter;src:url('/fork/fonts/inter.ttf') format('truetype');font-display:swap}@font-face{font-family:KyrionSerif;src:url('/fork/fonts/instrument-serif.ttf') format('truetype');font-display:swap}:root,body{--background:#f1f0e9;--foreground:#203e34;--surface-scene:#f1f0e9;--overlay-foreground:#203e34;--accent:#345e44;--muted:#6d7b66;--rule:#203e3430;--wash:#203e340a;--gain:#426749;--loss:#a44c38;--font-display:KyrionSerif,Georgia,serif;--font-onest:KyrionInter,Arial,sans-serif;--raw-color-paper:#f1f0e9;--raw-color-ink:#203e34;--raw-color-indigo:#203e34;--raw-color-indigo-deep:#203e34;--raw-color-paper-muted:#b1bfaa;--raw-color-ink-muted:#6d7b66}body{font-family:KyrionInter,Arial,sans-serif}header{background:#f1f0e9}header a[aria-label="yutori — home"]>span{display:none}header a[aria-label="yutori — home"]::after{content:'KYRION';font:600 19px/1.5 KyrionInter,Arial,sans-serif;letter-spacing:.15em}.demo-badge{background:#dfe7d7;color:#203e34;font-size:10px}.demo-wallet{background:#f1f0e9;color:#203e34;border-color:#203e34}.demo-wallet h2{font-family:KyrionSerif,Georgia,serif}.demo-connect{background:#203e34;color:#f1f0e9;border-color:#203e34}:focus-visible{outline:2px solid #47745b;outline-offset:3px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Route-level variables must override the captured terminal's own theme. */
+html { font-size: 16px; background: #f1f0e9; }
+body, .theme-terminal, .theme-sheet {
+  --surface-scene: #f1f0e9;
+  --overlay-foreground: #203e34;
+  --accent: #345e44;
+  --muted: #4b6052;
+  --rule: #203e3430;
+  --wash: #203e340a;
+  --gain: #2e6942;
+  --loss: #a13f30;
+  --overlay-scanline-opacity: 0;
+  --overlay-vignette-opacity: 0;
+  --overlay-grain-opacity: 0;
+  --font-onest: KyrionInter, Arial, sans-serif;
+  --font-display: KyrionInter, Arial, sans-serif;
+  --font-shippori: KyrionInter, Arial, sans-serif;
+  background-color: #f1f0e9;
+  color: #203e34;
+}
+.crt-scanlines, .crt-vignette, .crt-grain, .crt-bezel { display: none !important; }
+.theme-terminal header, .theme-sheet header { background: #f1f0e9; color: #203e34; }
+.theme-terminal .font-serif, .theme-terminal .font-display,
+.theme-sheet .font-serif, .theme-sheet .font-display { font-family: KyrionInter, Arial, sans-serif; }
+.theme-terminal .font-mono, .theme-sheet .font-mono { font-size: .8125rem; letter-spacing: .025em; }
+.theme-terminal header nav a, .theme-sheet header nav a { font-family: KyrionInter, Arial, sans-serif; font-size: .875rem; }
+.theme-terminal input[type=range], .theme-sheet input[type=range] { accent-color: #345e44; }
+.theme-terminal input:not([type=range]):not([type=checkbox]), .theme-terminal select,
+.theme-sheet input:not([type=range]):not([type=checkbox]), .theme-sheet select {
+  background-color: #fafaf5;
+  border-color: #203e3450;
+  color: #203e34;
+}
+.theme-terminal button, .theme-sheet button { min-height: 32px; }
+.theme-terminal svg text { font-size: 13px; }
+.demo-badge { font-size: 12px; background: #e5ecdf; border-color: #203e3440; }
