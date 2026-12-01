@@ -1,0 +1,19 @@
+﻿/* App-only palette: explicit specificity prevents the captured dark theme from winning. */
+.theme-terminal.ax-app-shell{
+ --surface-scene:#f4f6ed;--overlay-foreground:#153c2c;--accent:#185c38;--muted:#4e6856;--rule:#31583a38;--wash:#2e6b3910;--loss:#a64b37;--gain:#247047;
+ position:relative;isolation:isolate;background:#eef3e6;color:#153c2c;color-scheme:light;
+}
+.ax-app-shell>.ax-app-atmosphere{position:fixed;inset:0;width:100%;height:100svh;border:0;pointer-events:none;z-index:0;opacity:.38}
+.ax-app-shell>header,.ax-app-shell>main,.ax-app-shell>div{position:relative;z-index:1}
+.ax-app-shell>header{background:#f5f7eeed;backdrop-filter:blur(12px);border-bottom-color:var(--rule);color:var(--overlay-foreground)}
+.ax-app-shell>main{background:#f5f7ee50}
+.ax-app-shell [aria-label="Chart"]{background:#f8faefb8}
+.ax-app-shell [aria-label="Order ticket"]{background:#f4f7edeb;min-height:100%}
+.ax-app-shell [aria-label="Get ready to trade"]{background:#fbfcf5;border:1px solid #31583a38;border-radius:10px;padding:18px}
+.ax-app-shell input:not([type="range"]),.ax-app-shell select{background:#fcfdf7;border-color:#446c4759;color:var(--overlay-foreground);border-radius:4px}
+.ax-app-shell input::placeholder{color:#607764}.ax-app-shell input[type="range"]{accent-color:#28784a}
+.ax-app-shell [role="listbox"],.ax-app-shell [role="menu"]{background:#f6f8ef;box-shadow:0 12px 40px #133e2c1f}
+.ax-app-shell button:focus-visible,.ax-app-shell a:focus-visible,.ax-app-shell input:focus-visible,.ax-app-shell select:focus-visible{outline:2px solid #28784a;outline-offset:3px}
+body:has(.ax-app-shell){background:#eef3e6;--overlay-scanline-opacity:0;--overlay-vignette-opacity:0;--overlay-grain-opacity:0}
+body:has(.ax-app-shell) .crt-scanlines,body:has(.ax-app-shell) .crt-vignette,body:has(.ax-app-shell) .crt-grain{display:none}
+@media(max-width:700px){.ax-app-shell>.ax-app-atmosphere{opacity:.22}.ax-app-shell>header{background:#f5f7eef5;backdrop-filter:blur(6px)}.ax-app-shell [aria-label="Order ticket"]{background:#f4f7edf5}}

@@ -45,19 +45,6 @@ a[href*="github.com"]{display:none!important}
 @media(max-width:600px){#hero.ax-hero{min-height:680px;max-height:960px}.ax-hero-copy{top:auto;bottom:125px;left:7%;right:7%;width:auto;transform:none}#hero .ax-hero-eyebrow{font-size:10px;margin-bottom:16px}#hero.ax-hero #hero-title{font-size:clamp(60px,14vw,84px);line-height:.98}#hero .ax-hero-summary{font-size:16px;margin:20px 0 22px}.ax-hero-actions{font-size:14px;gap:22px}.ax-trade-button{min-height:46px;padding:0 24px}.ax-market-strip{left:7%;right:7%;bottom:36px;gap:13px}.ax-market-label{font-size:8px;max-width:56px}.ax-market-group{gap:23px;padding-right:23px}.ax-intro-mark{width:74vw}}
 @media(prefers-reduced-motion:reduce){.ax-market-track,.ax-intro-mark{animation:none}.ax-trade-button:hover{transform:none}}
 
-/* Shared landing atmosphere, softened for dense app data. */
-.theme-terminal{--surface-scene:#f0f4e9;--overlay-foreground:#133e2c;--accent:#185a37;--muted:#526d58;--rule:#31583a2e;--wash:#2e6b3910;--loss:#a64b37;--gain:#247047;isolation:isolate;background:#edf3e6!important;color:var(--overlay-foreground);color-scheme:light}
-.theme-terminal>.ax-app-atmosphere{position:fixed;inset:0;width:100%;height:100svh;border:0;pointer-events:none;z-index:-1}
-.theme-terminal>header{background:#f4f6edc9;backdrop-filter:blur(14px);border-bottom-color:#31583a2e}
-.theme-terminal main>aside{background:#f4f6edb8;border-color:var(--rule)}
-.theme-terminal input:not([type="range"]),.theme-terminal select{background:#f8faefb3;border-color:#446c4740;color:var(--overlay-foreground)}
-.theme-terminal input[type="range"]{accent-color:#28784a}.theme-terminal input::placeholder{color:#647c69}
-.theme-terminal button:focus-visible,.theme-terminal a:focus-visible,.theme-terminal input:focus-visible{outline:2px solid #28784a;outline-offset:3px}
-.theme-terminal [role="listbox"],.theme-terminal [role="menu"]{background:#f1f5e9f5;box-shadow:0 12px 40px #133e2c1f}
-body:has(.theme-terminal){background:#edf3e6;--overlay-scanline-opacity:.025;--overlay-vignette-opacity:.08;--overlay-grain-opacity:.018}
-body:has(.theme-terminal) .crt-scanlines{opacity:.025}body:has(.theme-terminal) .crt-vignette{opacity:.08}body:has(.theme-terminal) .crt-grain{opacity:.018}
-@media(max-width:700px){.theme-terminal>header{background:#f4f6ede6;backdrop-filter:blur(8px)}.theme-terminal main>aside{background:#f4f6edd9}}
-
 /* Wallet surface follows AXIORA's ivory fog and emerald ribbons. */
 .wallet-picker{background:radial-gradient(ellipse at 100% 0%,#d1ebbd 0%,transparent 53%),radial-gradient(ellipse at 0% 100%,#e0eed4,transparent 58%),linear-gradient(145deg,#f8f8ef,#edf3e6);color:#163f2d;border:1px solid #60845245;border-radius:20px;box-shadow:0 28px 100px #092b3040;isolation:isolate;color-scheme:light;padding:34px 20px 24px}
 .wallet-picker::before{content:'';position:absolute;top:-104px;right:-170px;width:460px;height:220px;border-radius:50%;border:1px solid #4d9b4c25;box-shadow:0 18px 0 -1px #bcdfa040,0 40px 0 -1px #c5e5ab35;transform:rotate(-25deg);pointer-events:none;z-index:-1}
