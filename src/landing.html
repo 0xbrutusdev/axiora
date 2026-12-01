@@ -8,15 +8,19 @@
   <link rel="icon" href="/fork/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/fork/landing.css">
   <link rel="stylesheet" href="/fork/typography.css">
+  <link rel="stylesheet" href="/fork/entrance.css">
+  <script src="/fork/entrance.js"></script>
   <script src="/fork/vendor/gsap.js" defer></script><script src="/fork/vendor/ScrollTrigger.js" defer></script><script src="/fork/vendor/lenis.js" defer></script>
   <script src="/fork/seed.js" defer></script><script src="/fork/demo-model.js" defer></script><script src="/fork/landing.js" defer></script>
 </head>
 <body>
+<div class="entrance" id="entrance" aria-hidden="true"><div class="entrance-top"><span class="entrance-brand">KYRION</span><button type="button" class="entrance-skip" tabindex="-1">Skip intro</button></div><div class="entrance-stage"><div class="entrance-frame"><i></i><i></i><i></i><i></i></div><canvas id="entrance-glyphs"></canvas><svg class="entrance-outline" viewBox="0 0 360 360"><path d="M67 40H137V151L249 40H326L184 187L326 320H239L137 225V320H67Z"/></svg></div><div class="entrance-bottom"><span>Conviction, given form.</span><span class="entrance-track"><i></i></span></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><a class="wordmark" href="/" aria-label="Kyrion home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 3h7v11L23 3h9L17 17l15 12h-10L11 20v9H4z" fill="currentColor"/></svg>KYRION</a><nav aria-label="Main navigation"><a href="#approach">The approach</a><a href="#engine">The engine</a><a href="#simulate">Explore options</a><a href="/docs/">Docs</a></nav><a class="button small" href="/terminal/">Launch app <span class="button-dot"></span></a></header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-art" id="hero-art" role="img" aria-label="Architectural Kyrion K sculpture in ivory stone with forest green insets"><div class="static-sculpture" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <button class="scene-replay" type="button" aria-label="Replay entrance animation" title="Replay entrance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
   <div class="hero-copy"><h1 id="hero-title">Trade your conviction.</h1><p>Synthetic options for your next market move.</p><div class="hero-actions"><a class="button" href="/terminal/">Start trading <span class="button-dot"></span></a></div></div>
 </section>
 <div class="market-strip"><span class="eyebrow">A WORLD OF CONVICTION</span><div id="market-ticker"></div><span class="snapshot">SNAPSHOT · NOV 30, 2026</span></div>
