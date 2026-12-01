@@ -68,3 +68,5 @@ a[href*="github.com"]{display:none!important}
 .ax-footer-links>div{display:flex;flex-direction:column;align-items:flex-start}.ax-footer-links h3{margin:0 0 12px;color:#52704f;font:11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}.ax-footer-links a:hover{text-decoration:underline;text-underline-offset:4px}
 #contact.ax-static-footer *,#contact.ax-static-footer::before,#contact.ax-static-footer::after{animation:none!important;transition:none!important}
 @media(max-width:700px){.ax-static-footer{height:auto;min-height:720px}.ax-footer-art{object-position:68% center;opacity:.7}.ax-footer-copy{left:7%;right:7%;top:14%}.ax-footer-copy h2{max-width:100%;font-size:clamp(48px,10vw,70px)}.ax-footer-links{left:7%;right:7%;bottom:42px;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;font-size:13px}}
+/* Fill the browser viewport instead of masking its corners with a CRT frame. */
+.crt-bezel{display:none!important}
