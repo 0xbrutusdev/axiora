@@ -1,3 +1,4 @@
+import {updateAppBackgrounds} from './app-background.mjs';
 import {updateLanding} from './landing.mjs';
 // Apply branding to HTML and hydrated chunks together so React retains identical markup.
 export function brand(source, file) {
@@ -17,5 +18,5 @@ export function brand(source, file) {
   source=source.replace(/<link[^>]+rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*>/g,'');
   source=source.replace('<head>','<head><link rel="icon" type="image/svg+xml" href="/brand/axiora-mark.svg"><meta name="twitter:site" content="@axiorfi">');
  }
- return updateLanding(source,file);
+ return updateAppBackgrounds(updateLanding(source,file),file);
 }
