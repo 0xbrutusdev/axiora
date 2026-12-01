@@ -18,6 +18,19 @@ npm test
 npm run check
 ```
 
+## Deploy on Vercel
+
+The repository includes `vercel.json` with the install, build, and output settings. In Vercel, use the repository root (`./`) and the **Other** framework preset. The project requires Node.js 22 or newer.
+
+The public token contract address is an optional build-time setting. In **Project Settings → Environment Variables**, add `NEXT_PUBLIC_AXR_CONTRACT_ADDRESS` with the official EVM address (`0x` plus 40 hexadecimal characters). Select **Production** and, if desired, **Preview**. Redeploy after adding or changing it; the static site embeds the address during the build. It is intentionally public, so never put secrets in this variable. When unset, the site continues to show “CA: coming soon.”
+
+For a local build in PowerShell:
+
+```powershell
+$env:NEXT_PUBLIC_AXR_CONTRACT_ADDRESS = "0x..."
+npm run build
+```
+
 ## What works
 
 - Landing page navigation, scrolling, ticker, animated WebGL background, interactive payoff calculator and sliders.

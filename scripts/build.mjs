@@ -2,6 +2,21 @@ import {renderDocs} from '../src/docs.mjs';
 import {brand} from '../src/brand.mjs';
 import {cp,mkdir,readFile,writeFile,readdir,stat} from 'node:fs/promises';
 import path from 'node:path';
+const contractAddress=(process.env.NEXT_PUBLIC_AXR_CONTRACT_ADDRESS??'').trim();
+if(contractAddress&&!/^0x[a-fA-F0-9]{40}$/.test(contractAddress))throw Error('NEXT_PUBLIC_AXR_CONTRACT_ADDRESS must be an EVM address with 0x followed by 40 hexadecimal characters');
+function renderConfiguredDocs(address){
+ let html=renderDocs();
+ if(!address)return html;
+ const escaped=address.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+ const short=`${address.slice(0,6)}…${address.slice(-4)}`;
+ return html
+  .replace('<strong>CA: coming soon</strong>',`<code class="contract-address" style="font-size:12px;overflow-wrap:anywhere">${escaped}</code>`)
+  .replace('<span class="doc-pill">Not available yet</span>','<span class="doc-pill">Published</span>')
+  .replace('The AXR contract address is coming soon. Official updates are shared through',`The official AXR contract address is <code class="contract-address">${escaped}</code>. Verify it through official channels before interacting with it. Updates are shared through`)
+  .replace('No public contract address is provided here.','The address is shown for reference only. Verify it through official channels before sending assets.')
+  .replace("AXR's contract address is coming soon;","The published AXR address is shown in the token section;")
+  .replaceAll('CA: coming soon',`CA: ${short}`);
+}
 const root=path.resolve('dist');
 await mkdir(root,{recursive:true});
 await cp('reference/dist',root,{recursive:true});
@@ -37,10 +52,10 @@ for(const file of await walk(root)){
   source=source.replace('<head>','<head>'+csp+injection);
   source=source.replace(/<link[^>]+rel="canonical"[^>]*>/g,'');
  }
- await writeFile(file,brand(source,file));
+ await writeFile(file,brand(source,file,contractAddress));
 }
 if(hooks!==1||balances!==1)throw Error(`Expected one engine and balance patch; got ${hooks}, ${balances}`);
-await writeFile('dist/docs/index.html',renderDocs());
+await writeFile('dist/docs/index.html',renderConfiguredDocs(contractAddress));
 for(const [source,target] of [['favicon.svg','favicon.svg'],['favicon.ico','favicon.ico'],['icon-16.png','favicon-16x16.png'],['icon-32.png','favicon-32x32.png'],['icon-180.png','apple-icon-180x180.png'],['icon-192.png','android-icon-192x192.png'],['icon-512.png','android-icon-512x512.png']])await cp('src/brand/'+source,'dist/'+target);
 await writeFile('dist/manifest.json',JSON.stringify({name:'AXIORA',short_name:'AXIORA',description:'Perp-powered options. Define your risk. Keep the upside.',start_url:'/',display:'standalone',background_color:'#f0f4e9',theme_color:'#103c2d',icons:[{src:'/android-icon-192x192.png?v=axr-2',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/android-icon-512x512.png?v=axr-2',sizes:'512x512',type:'image/png',purpose:'any'}]},null,2));
 await writeFile('dist/_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n');
