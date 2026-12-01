@@ -1,5 +1,8 @@
 ﻿(function(){
  'use strict';
+ const header=document.querySelector('.docs-header');
+ const sizeHeader=()=>document.documentElement.style.setProperty('--docs-header-height',header.offsetHeight+'px');
+ sizeHeader();if('ResizeObserver' in window)new ResizeObserver(sizeHeader).observe(header);else window.addEventListener('resize',sizeHeader);
  const input=document.querySelector('#docs-search');
  const sections=[...document.querySelectorAll('.doc-section')];
  const links=[...document.querySelectorAll('[data-section]')];
