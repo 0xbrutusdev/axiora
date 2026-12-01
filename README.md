@@ -4,9 +4,7 @@ A self-contained fork of the public interface at https://yutori.trade/, captured
 
 ## Run
 
-Requires Node.js 22+. Run `npm ci` before the first build. The Kyrion landing page uses self-hosted Three.js, GSAP/ScrollTrigger, and Lenis.
-
-The Kyrion visual system uses self-hosted Geist Serif for display type, Geist for the interface, and Geist Mono for financial numbers. Font files come from the official Vercel Geist repository; license and author notices are included in `src/fonts/`. The current landing-page composition is consolidated in `src/landing-v2.css`, with shared typography in `src/fonts.css`. Its mineral materials are procedural, and the protocol summary uses the captured treasury snapshot.
+Requires Node.js 22+. The site build has no runtime dependencies. Run `npm ci` before running tests; React and React DOM are used only to regression-test the captured terminal's rendering.
 
 ```sh
 npm run build

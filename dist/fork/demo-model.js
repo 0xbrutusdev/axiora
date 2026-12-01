@@ -19,7 +19,7 @@
   return side==='call'?{price:spot*normal(d1)-strike*normal(d2),delta:normal(d1)}:{price:strike*normal(-d2)-spot*normal(-d1),delta:normal(d1)-1};
  }
  function positive(value){if(!Number.isFinite(value)||value<=0)throw Error('Enter a positive amount');return value;}
- function tier(staked,price){const usd=staked*price;return {name:usd>=100?'core':usd>=10?'staker':'open',volMultiplier:usd>=100?1.1:usd>=10?1.15:1.25};}
+ function tier(staked,price){const usd=staked*price,volMultiplier=usd>=100?1.1:usd>=10?1.15:1.25;return {name:usd>=100?'core':usd>=10?'staker':'open',volMultiplier,realizedMarkup:volMultiplier};}
  function createModel({storage,markets,priceUsd=0.0012,volatility=()=>0.8,now=()=>Date.now(),uuid=()=>root.crypto.randomUUID()}){
   let state=read(storage);const listeners=new Set();
   function commit(next){storage.setItem(KEY,JSON.stringify(next));state=next;for(const listener of listeners)listener();}
