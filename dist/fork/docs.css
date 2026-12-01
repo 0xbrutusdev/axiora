@@ -25,3 +25,7 @@
 .docs-header-mark{display:block;width:34px;height:34px;flex-shrink:0;background:currentColor;mask:url(/brand/axiora-mark.svg) center/contain no-repeat;-webkit-mask:url(/brand/axiora-mark.svg) center/contain no-repeat}@media(max-width:640px){.docs-header-mark{width:28px;height:28px}}
 
 html:has(body.docs-page){background:#153f2f;color-scheme:dark}
+
+/* Match the site's shared horizontal content rhythm. */
+.docs-shell{width:calc(100% - 2 * var(--ax-min-gutter));max-width:var(--ax-content-max);padding-inline:0}
+.docs-header{padding-inline:var(--ax-page-inset)}

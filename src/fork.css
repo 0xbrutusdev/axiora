@@ -23,7 +23,7 @@ a[href*="github.com"]{display:none!important}
 .demo-wallet::backdrop{background:#000b;backdrop-filter:blur(4px)}
 .demo-wallet .demo-close{top:17px;right:17px;width:24px;height:24px;padding:0;display:grid;place-items:center;font:21px/1 Arial,sans-serif;color:#92988e;border:0;border-radius:4px;background:transparent}
 .demo-wallet .demo-close:hover{color:#fff;background:#252921}.demo-wallet h2{color:#e8ebe4;font:600 23px/1.3 Onest,Arial,sans-serif;letter-spacing:-.035em;margin:0}.demo-wallet p{color:#949b8e;font:13px/1.6 Onest,Arial,sans-serif}
-.wallet-picker{padding:34px 20px 24px}.wallet-picker form{display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:center}.wallet-brand{display:block;align-self:center;object-fit:contain;margin:0 0 21px}.wallet-providers{display:grid;gap:8px}.wallet-provider{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:10px 13px;border:1px solid #2c3029;border-radius:9px;background:#0b0d0a;color:#e3e7dd;font:500 14px/1.2 Onest,Arial,sans-serif;text-align:left;cursor:pointer}.wallet-provider:hover{background:#1b2216;border-color:#536d40}.wallet-provider>img,.wallet-other{flex-shrink:0}.wallet-provider>small{margin-left:auto;color:#8e9b82;font:10px/1.2 Onest,Arial,sans-serif;letter-spacing:.04em}.wallet-other{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#2c302b;color:#b8c0b1}.wallet-disconnect{align-self:center;font:13px/1.4 Onest,Arial,sans-serif;color:#9da593;background:transparent;border:0;padding:12px;cursor:pointer}.wallet-disconnect:hover{color:#e2ebd8}.wallet-picker [hidden]{display:none!important}.wallet-picker button:focus-visible{outline:2px solid #a7cf8e;outline-offset:3px}
+.wallet-picker{padding:34px 20px 24px}.wallet-picker form{display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:center}.wallet-brand{display:block;align-self:center;object-fit:contain;margin:0 0 21px}.wallet-providers{display:grid;gap:12px}.wallet-provider{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:10px 13px;border:1px solid #2c3029;border-radius:9px;background:#0b0d0a;color:#e3e7dd;font:500 14px/1.2 Onest,Arial,sans-serif;text-align:left;cursor:pointer}.wallet-provider:hover{background:#1b2216;border-color:#536d40}.wallet-provider>img,.wallet-other{flex-shrink:0}.wallet-provider>small{margin-left:auto;color:#8e9b82;font:10px/1.2 Onest,Arial,sans-serif;letter-spacing:.04em}.wallet-other{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#2c302b;color:#b8c0b1}.wallet-disconnect{align-self:center;font:13px/1.4 Onest,Arial,sans-serif;color:#9da593;background:transparent;border:0;padding:12px;cursor:pointer}.wallet-disconnect:hover{color:#e2ebd8}.wallet-picker [hidden]{display:none!important}.wallet-picker button:focus-visible{outline:2px solid #a7cf8e;outline-offset:3px}
 @media(max-width:600px){.demo-wallet{padding:28px 20px}.wallet-picker h2{font-size:22px}}
 
 /* A concise first screen, with the token ribbon carrying the visual energy. */
@@ -46,7 +46,7 @@ a[href*="github.com"]{display:none!important}
 @media(prefers-reduced-motion:reduce){.ax-market-track,.ax-intro-mark{animation:none}.ax-trade-button:hover{transform:none}}
 
 /* Wallet surface uses AXIORA's deeper emerald primary palette. */
-.wallet-picker{background:radial-gradient(ellipse at 100% 0%,#336849 0%,transparent 60%),linear-gradient(145deg,#20533b,#143d2d);color:#f0f5e8;border:1px solid #a6cfaa4d;border-radius:20px;box-shadow:0 28px 100px #061c2259;isolation:isolate;color-scheme:dark;padding:34px 20px 24px;overflow-x:hidden;overflow-y:auto;box-sizing:border-box}
+.wallet-picker{background:radial-gradient(ellipse at 100% 0%,#336849 0%,transparent 60%),linear-gradient(145deg,#20533b,#143d2d);color:#f0f5e8;border:1px solid #a6cfaa4d;border-radius:20px;box-shadow:0 28px 100px #061c2259;isolation:isolate;color-scheme:dark;padding:34px 32px 28px;width:min(440px,calc(100vw - 40px));overflow-x:hidden;overflow-y:auto;box-sizing:border-box}
 .wallet-picker::before{content:'';position:absolute;inset:0 0 auto;height:145px;border-radius:0 0 70% 40%;background:linear-gradient(145deg,transparent 30%,#b4e69012);pointer-events:none;z-index:-1}
 .wallet-picker::backdrop{background:#08261999;backdrop-filter:blur(7px)}
 .wallet-picker .wallet-brand{margin-bottom:20px;filter:drop-shadow(0 6px 12px #061c2233)}
@@ -70,3 +70,18 @@ a[href*="github.com"]{display:none!important}
 @media(max-width:700px){.ax-static-footer{height:auto;min-height:720px}.ax-footer-art{object-position:68% center;opacity:.7}.ax-footer-copy{left:7%;right:7%;top:14%}.ax-footer-copy h2{max-width:100%;font-size:clamp(48px,10vw,70px)}.ax-footer-links{left:7%;right:7%;bottom:42px;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;font-size:13px}}
 /* Fill the browser viewport instead of masking its corners with a CRT frame. */
 .crt-bezel{display:none!important}
+
+/* Content gutters are separate from the full-width page backgrounds. */
+:root{--ax-content-max:1536px;--ax-min-gutter:clamp(20px,4vw,64px);--ax-page-inset:max(var(--ax-min-gutter),calc((100vw - var(--ax-content-max))/2))}
+#top>section:is(#how,#math,#record,#keys,#token){padding-inline:var(--ax-page-inset)}
+#top>section:is(#how,#math,#record,#keys,#token)>[class*="right-"]{right:var(--ax-page-inset)}
+.ax-hero-copy{left:var(--ax-page-inset);width:min(740px,calc((100vw - 2 * var(--ax-page-inset)) * .52))}
+.ax-market-strip,.ax-footer-copy,.ax-footer-links{left:var(--ax-page-inset);right:var(--ax-page-inset)}
+header.header-ink>a[aria-label$="home"]{left:var(--ax-page-inset)}
+header.header-ink>div:has(>nav[aria-label="Primary"]){left:calc(var(--ax-page-inset) + 260px);right:var(--ax-page-inset);gap:clamp(24px,2.2vw,40px)}
+header.header-ink nav[aria-label="Primary"]>ul{gap:clamp(20px,2.3vw,44px)}
+header.header-ink nav[aria-label="Primary"]>ul>li{width:auto}
+header.header-ink>div[class*="right-"]:not([aria-hidden]),header.header-ink>button[class*="right-"]{right:var(--ax-page-inset)}
+.wallet-picker button.wallet-provider{height:54px;padding-inline:16px;font:500 14px/1.2 Onest,Arial,sans-serif}
+.wallet-picker .demo-close{top:20px;right:20px}
+@media(max-width:700px){.ax-hero-copy{left:var(--ax-page-inset);right:var(--ax-page-inset);width:auto}.wallet-picker{padding:30px 24px 24px}}
