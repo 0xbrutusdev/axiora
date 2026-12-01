@@ -1,0 +1,18 @@
+{
+  "origin": "https://yutori.trade",
+  "downloaded": 300,
+  "failures": [
+    {
+      "url": "/assets/home/cloud-bank.png",
+      "error": "Error: 404"
+    },
+    {
+      "url": "/_next/image",
+      "error": "Error: 400"
+    },
+    {
+      "url": "/_next/static/immutable",
+      "error": "Error: 404"
+    }
+  ]
+}
