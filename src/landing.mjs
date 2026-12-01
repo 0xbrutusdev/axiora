@@ -9,24 +9,31 @@ export const heroTree=n('section',{id:'hero',className:'ax-hero','aria-labelledb
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export function renderTree(node){if(typeof node==='string')return esc(node);const attrs=Object.entries(node.props).map(([k,v])=>` ${k==='className'?'class':k==='tabIndex'?'tabindex':k}="${esc(v)}"`).join('');return `<${node.type}${attrs}>${node.children.map(renderTree).join('')}</${node.type}>`;}
 export function reactTree(node){if(typeof node==='string')return JSON.stringify(node);const props={...node.props};const children=node.children.map(reactTree);return `(0,t.${children.length>1?'jsxs':'jsx'})(${JSON.stringify(node.type)},{...${JSON.stringify(props)}${children.length?',children:'+(children.length>1?'['+children.join(',')+']':children[0]):''}})`;}
-export const loaderHtml='<img class="ax-intro-mark" src="/brand/axiora-mark.svg" alt="" aria-hidden="true">';
 export function updateLanding(source,file){
  if(file.endsWith('2vjoxk3rze4b4.js')){
   const start='"YutoriHero",0,({content:e})=>{',end='}],87652)}]);';
   const a=source.indexOf(start),b=source.indexOf(end,a);
   if(a<0||b<0)throw Error('Landing hero export boundary changed');
   source=source.slice(0,a)+start+'return '+reactTree(heroTree)+source.slice(b);
-  const pre='(0,t.jsx)(i.animated.pre,{"aria-hidden":"true",className:"absolute top-1/2 left-1/2 -translate-1/2';
-  const p=source.indexOf(pre),q=source.indexOf('}),(0,t.jsxs)(i.animated.div',p);
-  if(p<0||q<0)throw Error('Loader mark boundary changed');
-  source=source.slice(0,p)+'(0,t.jsx)("img",{className:"ax-intro-mark",src:"/brand/axiora-mark.svg",alt:"","aria-hidden":"true"'+source.slice(q);
-  source=source.replace('N(2400)','N(450)').replace('duration:1300','duration:600');
+  // No blocking intro: the hero and navigation are usable on first paint.
+  const introStart='"Preloader",0,({content:e})=>{',introEnd='}],70136)}';
+  const p=source.indexOf(introStart),q=source.indexOf(introEnd,p);
+  if(p<0||q<0)throw Error('Preloader export boundary changed');
+  source=source.slice(0,p)+'"Preloader",0,()=>null'+source.slice(q+1);
+  source=source.replace('phase:"loading",reveal:','phase:"done",reveal:');
+  source=source.replace('[{shown:v},w]=(0,s.useSpring)(()=>({shown:+!!j}))','[{shown:v},w]=(0,s.useSpring)(()=>({shown:1}))');
  }
  if(/[\\/]dist[\\/]index\.html$/.test(file)){
   const a=source.indexOf('<section id="hero"'),b=source.indexOf('</section>',a);
   if(a<0||b<0)throw Error('Landing HTML boundary changed');
   source=source.slice(0,a)+renderTree(heroTree)+source.slice(b+10);
-  source=source.replace(/<pre\b[^>]*text-ascii[\s\S]*?<\/pre>/,loaderHtml);
+  const opening=source.indexOf('<div role="status" aria-busy="true"');
+  if(opening<0)throw Error('Static intro boundary changed');
+  const tags=/<\/?div\b[^>]*>/g;tags.lastIndex=opening;let depth=0,closing=-1;
+  for(let match;(match=tags.exec(source));){depth+=match[0].startsWith('</')?-1:1;if(depth===0){closing=tags.lastIndex;break;}}
+  if(closing<0)throw Error('Static intro is unbalanced');
+  source=source.slice(0,opening)+source.slice(closing);
+  source=source.replace(/(<header class="header-ink[^>]*style=")opacity:0;pointer-events:none/, '$1opacity:1;pointer-events:auto');
  }
  return source.replaceAll('Making room','Loading AXIORA').replaceAll('Making Room','Loading AXIORA').replaceAll('MAKING ROOM','LOADING AXIORA');
 }
