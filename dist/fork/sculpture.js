@@ -3,16 +3,36 @@
  const THREE=await import('/fork/vendor/three.js');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const narrow=matchMedia('(max-width:700px)').matches;
- const stone=new THREE.MeshStandardMaterial({color:0xe4e1cd,roughness:.88,metalness:.02});
- const forest=new THREE.MeshStandardMaterial({color:0x274939,roughness:.59,metalness:.12});
- const mint=new THREE.MeshStandardMaterial({color:0xb8c9a9,roughness:.8});
+ // Small shared procedural maps keep the stone tactile without texture downloads.
+ function mineralTexture(emerald=false){
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+  const context=canvas.getContext('2d');if(!context)return null;
+  const pixels=context.createImageData(256,256);
+  for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+   const grain=(Math.sin(x*127.1+y*311.7)*43758.5453)%1;
+   const warp=Math.sin(x*.025+y*.013)*4+Math.sin(y*.055-x*.018)*2;
+   const vein=Math.pow(Math.max(0,Math.sin(x*.09+y*.047+warp)),emerald?28:40);
+   const index=(y*256+x)*4;
+   const base=emerald?[24,65,46]:[234,231,219];
+   const lift=vein*(emerald?80:8)+grain*(emerald?8:6);
+   for(let c=0;c<3;c++)pixels.data[index+c]=Math.max(0,Math.min(255,base[c]+lift));
+   pixels.data[index+3]=255;
+  }
+  context.putImageData(pixels,0,0);
+  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(1.5,1.5);return texture;
+ }
+ const limestone=mineralTexture(),emerald=mineralTexture(true);
+ const stone=new THREE.MeshStandardMaterial({color:0xffffff,map:limestone,bumpMap:limestone,bumpScale:.025,roughness:.84,metalness:.01});
+ const forest=new THREE.MeshStandardMaterial({color:0xffffff,map:emerald,bumpMap:emerald,bumpScale:.018,roughness:.32,metalness:.08});
+ const mint=new THREE.MeshPhysicalMaterial({color:0xa9f3cf,roughness:.14,metalness:0,transmission:.65,thickness:.35,ior:1.45,clearcoat:1,emissive:0x2a8b61,emissiveIntensity:.13});
  const metal=new THREE.MeshStandardMaterial({color:0x9b9d88,roughness:.38,metalness:.7});
  function sceneFor(container,engine=false){
   let renderer;try{renderer=new THREE.WebGLRenderer({antialias:!narrow,alpha:true,powerPreference:'low-power'});}catch{return;}
   renderer.setPixelRatio(Math.min(devicePixelRatio,narrow?1.3:1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(8,6.8,11);camera.lookAt(0,1.3,0);
   scene.add(new THREE.HemisphereLight(0xfffdf0,0x59644b,3));
-  const sun=new THREE.DirectionalLight(0xfff6df,5);sun.position.set(-5,9,5);sun.castShadow=true;sun.shadow.mapSize.set(narrow?1024:2048,narrow?1024:2048);sun.shadow.camera.left=-8;sun.shadow.camera.right=8;sun.shadow.camera.top=8;sun.shadow.camera.bottom=-8;sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;sun.shadow.radius=4;scene.add(sun);
+  const sun=new THREE.DirectionalLight(0xfff6df,4.2);sun.position.set(-5,9,5);sun.castShadow=true;sun.shadow.mapSize.set(narrow?1024:2048,narrow?1024:2048);sun.shadow.camera.left=-8;sun.shadow.camera.right=8;sun.shadow.camera.top=8;sun.shadow.camera.bottom=-8;sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;sun.shadow.radius=5;scene.add(sun);
   const fill=new THREE.DirectionalLight(0xe4efda,2);fill.position.set(6,4,-4);scene.add(fill);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.16}));floor.rotation.x=-Math.PI/2;floor.position.y=-.07;floor.receiveShadow=true;scene.add(floor);
   const group=new THREE.Group();scene.add(group);const slabs=[];

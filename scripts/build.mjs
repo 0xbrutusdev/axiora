@@ -12,6 +12,7 @@ await cp('src/typography.css','dist/fork/typography.css');
 for(const name of ['docs.css','docs.js'])await cp(`src/${name}`,`dist/fork/${name}`);
 for(const name of ['entrance.css','entrance.js'])await cp(`src/${name}`,`dist/fork/${name}`);
 for(const name of ['fonts.css','editorial.css'])await cp(`src/${name}`,`dist/fork/${name}`);
+await cp('src/landing-v2.css','dist/fork/landing-v2.css');
 await mkdir('dist/fork/vendor',{recursive:true});
 for(const [from,to] of [['three/build/three.module.js','three.js'],['three/build/three.core.js','three.core.js'],['gsap/dist/gsap.min.js','gsap.js'],['gsap/dist/ScrollTrigger.min.js','ScrollTrigger.js'],['lenis/dist/lenis.js','lenis.js']])await cp(`node_modules/${from}`,`dist/fork/vendor/${to}`);
 const seed={};for(const name of ['markets','health','treasury','stats','capture'])seed[name]=JSON.parse(await readFile(`data/${name}.json`,'utf8'));

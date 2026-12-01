@@ -7,6 +7,12 @@
  const markets=seed.markets.data.filter(m=>['BTC','ETH','SOL','HYPE'].includes(m.symbol));
  document.querySelector('#asset').replaceChildren(...markets.map(m=>{const el=document.createElement('option');el.value=m.symbol;el.textContent=`${m.symbol} / ${m.name}`;return el;}));
  document.querySelector('#market-ticker').replaceChildren(...markets.map(m=>{const el=document.createElement('div');el.className='ticker-item';const name=document.createElement('b'),price=document.createElement('span');name.textContent=m.symbol;price.textContent=money(m.mark);el.append(name,price);return el;}));
+ const treasury=seed.treasury?.data;
+ if(treasury){
+  document.querySelector('#protocol-volume').textContent=money(treasury.volumeUsd);
+  document.querySelector('#protocol-fees').textContent=money(treasury.protocolFeesUsd);
+  document.querySelector('#protocol-burned').textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(treasury.chain.fuelBurned)+' YTR';
+ }
  function update(){
   if(!form.checkValidity()){document.querySelector('#sim-note').textContent='Enter a risk budget between 10 and 100,000 USDC to calculate an estimate.';for(const id of ['quote-premium','quote-exposure','quote-budget'])document.getElementById(id).textContent='—';document.querySelector('#payoff-path').setAttribute('d','');document.querySelector('#payoff-fill').setAttribute('d','');return;}
   const data=new FormData(form),market=markets.find(m=>m.symbol===data.get('asset')),side=data.get('side'),days=Number(data.get('days')),budget=Number(data.get('budget')),ratio=Number(data.get('strike'))/100,strike=market.mark*ratio;
