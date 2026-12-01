@@ -1,3 +1,4 @@
+import {updateLanding} from './landing.mjs';
 // Apply branding to HTML and hydrated chunks together so React retains identical markup.
 export function brand(source, file) {
  source=source.replace(/"GithubLink",0,\(\{className:e=""\}\)=>[\s\S]*?(?=,"NAV",0)/g,'"GithubLink",0,()=>null');
@@ -6,6 +7,7 @@ export function brand(source, file) {
  source=source.replaceAll('yutori_trade','axiorfi').replaceAll('https://yutori.trade','https://axiorafi.xyz').replaceAll('yutori.xyz','axiorafi.xyz');
  source=source.replace(/\byutori\b/g,'AXIORA').replace(/\bYUTORI\b/g,'AXIORA').replace(/\bYTR\b/g,'AXR');
  source=source.replaceAll('CA: soon','CA: coming soon').replaceAll('Indigo print background','AXIORA emerald fog and flowing ribbons');
+ source=source.replaceAll('Room for your conviction','Trade the move');
  source=source.replaceAll('Buy $AXR','Launch updates');
  source=source.replace(/let U=w\.default\.env\.NEXT_PUBLIC_BUY_YTR_URL\?\?""/, 'let U="https://x.com/axiorfi"');
  source=source.replace('onClick:()=>{navigator.clipboard.writeText(o.addresses.token),r(!0),setTimeout(()=>r(!1),1500)},children:n?"Copied":"Copy CA"','disabled:!0,children:"CA: coming soon"');
@@ -15,5 +17,5 @@ export function brand(source, file) {
   source=source.replace(/<link[^>]+rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*>/g,'');
   source=source.replace('<head>','<head><link rel="icon" type="image/svg+xml" href="/brand/axiora-mark.svg"><meta name="twitter:site" content="@axiorfi">');
  }
- return source;
+ return updateLanding(source,file);
 }
