@@ -18,6 +18,8 @@ function fixture(){
   document:{addEventListener(){}},addEventListener(){},__YUTORI_DATA__:seed,
   fetch:async()=>{throw Error('Render must not make network requests');}
  });
+ let walletAddress=null;const account='0x1111111111111111111111111111111111111111';
+ context.AxioraWallet={createController:()=>({get address(){return walletAddress;},subscribe(){},disconnect(){walletAddress=null;},cancelPending(){}})};
  context.window=context;
  context.TURBOPACK={push(args){for(let index=1;index<args.length;){const ids=[];while(typeof args[index]!=='function'&&index<args.length)ids.push(args[index++]);const factory=args[index++];for(const id of ids)registry.set(id,factory);}}};
  for(const name of ['demo-model.js','runtime.js'])vm.runInContext(readFileSync(`src/${name}`,'utf8'),context);
@@ -42,19 +44,19 @@ function fixture(){
  shared.useCandles=()=>JSON.parse(readFileSync('data/candles-HYPE-1h.json','utf8')).data;
  shared.useVol=()=>seed.vol.HYPE;
  const {Terminal}=load(43809);
- return {model:context.YutoriDemo.model,mount(){mounted=true;},render:()=>renderToString(React.createElement(Terminal))};
+ return {model:context.YutoriDemo.model,connect(){walletAddress=account;context.YutoriDemo.model.connect();},disconnect(){walletAddress=null;context.YutoriDemo.model.disconnect();},mount(){mounted=true;},render:()=>renderToString(React.createElement(Terminal))};
 }
 
 test('captured terminal renders before and after connecting and across staking tiers',()=>{
  const app=fixture();
  assert.match(app.render(),/Strikes/);
  app.mount();assert.match(app.render(),/Connect a wallet/);
- app.model.connect();
+ app.connect();
  assert.match(app.render(),/Vol cushion/);
  assert.equal(app.model.account().tier.realizedMarkup,1.25);
  app.model.stake(10000);assert.match(app.render(),/Vol cushion/);
  assert.equal(app.model.account().tier.realizedMarkup,1.15);
  app.model.stake(100000);assert.match(app.render(),/Vol cushion/);
  assert.equal(app.model.account().tier.realizedMarkup,1.1);
- app.model.disconnect();assert.match(app.render(),/Connect a wallet/);
+ app.disconnect();assert.match(app.render(),/Connect a wallet/);
 });

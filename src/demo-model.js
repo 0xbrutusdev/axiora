@@ -1,8 +1,7 @@
-/* Independent browser-local simulation. No wallet provider or network writes. */
+/* Browser-local balance and position simulation. Wallet identity is managed separately. */
 (function (root) {
  'use strict';
  const DAY=86400000,YEAR=365*DAY,KEY='yutori.fork.demo.v1';
- const USER='0x000000000000000000000000000000000000de00';
  const initial=()=>({version:1,connected:false,positions:[],usdc:10000,ytr:1000000,hype:10,staked:0,fuel:100000,rewardsHype:0.125,exit:null});
  function read(storage){
   try {const value=JSON.parse(storage.getItem(KEY));if(!value||value.version!==1)return initial();
@@ -69,8 +68,7 @@
    withdrawStake(){requireUser();if(!state.exit||state.exit.readyAt>now())throw Error('The seven-day exit is not ready');mutate(s=>{s.ytr+=s.exit.tokens;s.staked-=s.exit.tokens;s.exit=null;});},
    claimRewards(){requireUser();if(!state.rewardsHype)throw Error('No rewards to claim');mutate(s=>{s.hype+=s.rewardsHype;s.rewardsHype=0;});},
    faucet(value){requireUser();positive(value);mutate(s=>{s.ytr+=value;});},
-   balances:()=>({usdc:state.usdc,hype:state.hype,ytr:state.ytr}),
-   user:USER
+   balances:()=>({usdc:state.usdc,hype:state.hype,ytr:state.ytr})
   };
  }
  root.YutoriDemoModel={createModel,option,normal,initial,KEY,DAY,YEAR};

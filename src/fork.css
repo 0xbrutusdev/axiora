@@ -86,3 +86,7 @@ header.header-ink>div[class*="right-"]:not([aria-hidden]),header.header-ink>butt
 .wallet-picker button.wallet-provider{height:54px;padding-inline:16px;font:600 15px/1.2 Onest,Arial,sans-serif}
 .wallet-picker .demo-close{top:20px;right:20px}
 @media(max-width:700px){.ax-hero-copy{left:var(--ax-page-inset);right:var(--ax-page-inset);width:auto}.wallet-picker{padding:30px 24px 24px}}
+
+.wallet-other-providers{display:grid;gap:12px}.wallet-picker .wallet-back{align-self:center;color:#e0f6b9;border:0;background:transparent;padding:16px 0 0;font:500 14px/1.5 Onest,Arial,sans-serif;cursor:pointer}.wallet-picker .wallet-status{color:#dce8d3;font:400 14px/1.6 Onest,Arial,sans-serif;margin:18px 0 0}.wallet-picker .wallet-status.is-error{color:#ffbda7}.wallet-picker .wallet-provider:disabled{opacity:.65;cursor:wait}.wallet-picker[aria-busy="true"] .wallet-provider{pointer-events:none}
+
+.ax-app-shell header [title^="0x"],.docs-header [title^="0x"],header.header-ink [title^="0x"]{text-transform:none;letter-spacing:.02em}

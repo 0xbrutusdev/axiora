@@ -12,7 +12,7 @@ test('runtime serves captured data locally, blocks production requests and expos
   fetch:async(...args)=>{requests.push(args);return new Response('{"data":[]}');}
  });
  context.window=context;
- for(const name of ['demo-model.js','runtime.js'])vm.runInContext(await readFile(`src/${name}`,'utf8'),context);
+ for(const name of ['demo-model.js','wallet.js','runtime.js'])vm.runInContext(await readFile(`src/${name}`,'utf8'),context);
  const markets=await context.fetch('/api/markets').then(r=>r.json());assert.equal(markets.data.length,49);assert.equal(requests.length,0);
  const health=await context.fetch('/demo-engine/health').then(r=>r.json());assert.equal(health.data.network,'paper');assert.equal(health.data.token.chainId,31337);
  await context.fetch('/api/candles?symbol=HYPE&interval=1h');assert.equal(requests[0][0],'/data/candles-HYPE-1h.json');

@@ -33,3 +33,9 @@ html:has(.ax-app-shell){background:#0b1814;color-scheme:dark}
 .ax-app-shell [aria-label="Get ready to trade"]{color:#fbfcf7}
 .ax-app-shell [aria-label="Chart"] svg text{font-weight:500}
 .ax-app-shell input:not([type="range"]),.ax-app-shell select{font-weight:600;box-shadow:inset 0 0 0 1px #7f9b8826}
+
+/* The market strip must establish a higher stacking layer than the chart. */
+.ax-app-shell>div:has(>.ax-market-menu){z-index:40}
+.ax-app-shell .ax-market-menu{top:var(--ax-menu-top,100%);margin-top:0;width:min(820px,calc(100% - 40px));max-height:var(--ax-menu-space,70dvh);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;background:#10291f;border-color:#78927c;border-radius:10px;box-shadow:0 16px 48px #0009;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ax-app-shell .ax-market-menu button{min-height:34px}.ax-app-shell .ax-market-menu button:hover{background:#d7f7a712}
+@media(max-width:700px){.ax-app-shell .ax-market-menu{left:12px;width:calc(100% - 24px);grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding:14px}}

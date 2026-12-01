@@ -11,9 +11,20 @@
  const model=window.YutoriDemoModel.createModel({storage:localStorage,markets:seed.markets.data,priceUsd,volatility});
  let busy=null,error=null;
  const listeners=new Set();
- const notify=()=>{for(const fn of listeners)fn();};
+ const notify=()=>{updateWalletButtons();for(const fn of listeners)fn();};
  model.subscribe(notify);
+ const wallet=window.AxioraWallet.createController({storage:localStorage});
+ // Discard the old synthetic connection flag; only an exposed provider account identifies a user.
+ try{if(!wallet.address&&model.snapshot().connected)model.disconnect();}catch(e){error=e.message;}
+ wallet.subscribe(()=>{try{if(wallet.address&&!model.snapshot().connected)model.connect();else if(!wallet.address&&model.snapshot().connected)model.disconnect();}catch(e){error=e.message;}notify();});
  window.addEventListener('storage',e=>{if(e.key===window.YutoriDemoModel.KEY)model.reload();});
+ function updateWalletButtons(){
+  for(const button of document.querySelectorAll?.('[data-connect-wallet]')??[]){
+   button.dataset.walletLabel??=button.textContent;
+   button.textContent=wallet.address?wallet.address.slice(0,6)+'\u2026'+wallet.address.slice(-4):button.dataset.walletLabel;
+   if(wallet.address)button.setAttribute('title',wallet.address);else button.removeAttribute('title');
+  }
+ }
  const token={...seed.health.data.token,chainId:31337,addresses:{...seed.health.data.token.addresses,chainId:31337,token:null,vault:null,fuel:null,flywheel:null,stream:null,symbol:"AXR",testToken:true}};
  // Keep engine hooks and all background reads on this origin.
  window.fetch=async function(input,options){
@@ -61,15 +72,30 @@
    const previous=document.activeElement,dialog=document.createElement('dialog');
    dialog.id='demo-wallet';dialog.className='demo-wallet wallet-picker';
    dialog.setAttribute('aria-labelledby','wallet-title');
-   const connected=model.snapshot().connected;
-   dialog.innerHTML='<form method="dialog"><button class="demo-close" aria-label="Close wallet dialog" value="cancel">&times;</button><img class="wallet-brand" src="/brand/axiora-mark.svg" alt="AXIORA" width="54" height="54"><h2 id="wallet-title">Connect to AXIORA</h2><div class="wallet-providers"><button type="button" class="wallet-provider" data-provider="MetaMask"><img src="/brand/metamask.svg" width="28" height="28" alt=""><span>MetaMask</span></button><button type="button" class="wallet-provider" data-provider="Phantom"><img src="/brand/phantom.svg" width="28" height="28" alt=""><span>Phantom</span></button><button type="button" class="wallet-provider" data-provider="Other wallets"><span class="wallet-other" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M15 10h6v5h-6a2.5 2.5 0 0 1 0-5Z"/></svg></span><span>Other wallets</span></button></div><button class="wallet-disconnect" type="button">Disconnect wallet</button><p class="wallet-agreement" id="wallet-agreement">By logging in I agree to the terms &amp; policy</p></form>';
+   const connected=!!wallet.address;
+   dialog.innerHTML='<form method="dialog"><button class="demo-close" aria-label="Close wallet dialog" value="cancel">&times;</button><img class="wallet-brand" src="/brand/axiora-mark.svg" alt="AXIORA" width="54" height="54"><h2 id="wallet-title">Connect to AXIORA</h2><div class="wallet-providers"><button type="button" class="wallet-provider" data-provider="MetaMask"><img src="/brand/metamask.svg" width="28" height="28" alt=""><span>MetaMask</span></button><button type="button" class="wallet-provider" data-provider="Phantom"><img src="/brand/phantom.svg" width="28" height="28" alt=""><span>Phantom</span></button><button type="button" class="wallet-provider" data-provider="Other wallets"><span class="wallet-other" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M15 10h6v5h-6a2.5 2.5 0 0 1 0-5Z"/></svg></span><span>Other wallets</span></button></div><div class="wallet-other-providers" hidden></div><button type="button" class="wallet-back" hidden>Back to wallet choices</button><p class="wallet-status" role="status" aria-live="polite" hidden></p><button class="wallet-disconnect" type="button">Disconnect wallet</button><p class="wallet-agreement" id="wallet-agreement">By logging in I agree to the terms &amp; policy</p></form>';
    dialog.querySelector('.wallet-disconnect').hidden=!connected;
    document.body.append(dialog);
-   const close=()=>{dialog.remove();previous?.focus();resolve();};
+   const close=()=>{wallet.cancelPending();dialog.remove();previous?.focus();resolve();};
    dialog.addEventListener('close',close,{once:true});
    dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close();});
-   for(const button of dialog.querySelectorAll('[data-provider]'))button.addEventListener('click',()=>{model.connect();dialog.close();});
-   dialog.querySelector('.wallet-disconnect').addEventListener('click',()=>{model.disconnect();dialog.close();});
+   const status=dialog.querySelector('.wallet-status'),choices=dialog.querySelector('.wallet-providers'),other=dialog.querySelector('.wallet-other-providers'),back=dialog.querySelector('.wallet-back');
+   const say=(text,failed=false)=>{status.textContent=text;status.hidden=!text;status.classList.toggle('is-error',failed);};
+   async function connectProvider(provider){
+    dialog.setAttribute('aria-busy','true');for(const button of dialog.querySelectorAll('.wallet-provider,.wallet-back'))button.disabled=true;
+    say('Confirm account access in your wallet.');
+    try{await wallet.connect(provider);if(dialog.isConnected)dialog.close();}
+    catch(e){if(dialog.isConnected)say(e.message||'Unable to connect. Try again.',true);}
+    finally{if(dialog.isConnected){dialog.removeAttribute('aria-busy');for(const button of dialog.querySelectorAll('.wallet-provider,.wallet-back'))button.disabled=false;}}
+   }
+   for(const button of dialog.querySelectorAll('[data-provider]'))button.addEventListener('click',()=>{
+    const kind=button.dataset.provider;if(kind!=='Other wallets'){connectProvider(kind);return;}
+    const providers=wallet.refresh();if(!providers.length){say('No Ethereum wallet was found. Install or enable a browser wallet, then try again.',true);return;}
+    other.replaceChildren();for(const provider of providers){const row=document.createElement('button');row.type='button';row.className='wallet-provider';const icon=dialog.querySelector('.wallet-other').cloneNode(true),label=document.createElement('span');label.textContent=provider.name;row.append(icon,label);row.addEventListener('click',()=>connectProvider(provider));other.append(row);}
+    choices.hidden=true;other.hidden=false;back.hidden=false;say('Choose an installed wallet.');
+   });
+   back.addEventListener('click',()=>{choices.hidden=false;other.hidden=true;back.hidden=true;say('');});
+   dialog.querySelector('.wallet-disconnect').addEventListener('click',()=>{wallet.disconnect();dialog.close();});
    dialog.showModal();
   });
  }
@@ -84,9 +110,9 @@
   model,
   useBalances(React,engine){const mounted=useStore(React);return mounted&&engine.user?model.balances():{usdc:null,hype:null,ytr:null};},
   useEngine(React){
-   const mounted=useStore(React),state=model.snapshot(),connected=mounted&&state.connected;
-   return {online:mounted?true:null,user:connected?model.user:null,state:connected?{network:'paper',agent:{approved:true,feeApproved:true},positions:state.positions}:null,ready:!!connected,needsFee:false,needsRenewal:false,approvalEnds:null,busy:mounted?busy:null,error:mounted?error:null,builder:seed.health.data.builder,token:mounted?token:null,account:connected?model.account():null,limits:mounted?limits:null,
-    connect:()=>run('connect',showConnect),disconnect:()=>model.disconnect(),approveAgent:()=>run('approve',()=>model.connect()),...actions,
+   const mounted=useStore(React),state=model.snapshot(),connected=mounted&&!!wallet.address;
+   return {online:mounted?true:null,user:connected?wallet.address:null,state:connected?{network:'paper',agent:{approved:true,feeApproved:true},positions:state.positions}:null,ready:!!connected,needsFee:false,needsRenewal:false,approvalEnds:null,busy:mounted?busy:null,error:mounted?error:null,builder:seed.health.data.builder,token:mounted?token:null,account:connected?model.account():null,limits:mounted?limits:null,
+    connect:()=>run('connect',showConnect),disconnect:()=>wallet.disconnect(),approveAgent:()=>run('approve',()=>{if(!wallet.address)throw Error('Connect a wallet first');model.connect();}),...actions,
     fundReserve:()=>run('fund',()=>{throw Error('Reserve funding is unavailable in this demo');}),pullReserve:()=>run('pull',()=>{throw Error('Reserve withdrawal is unavailable in this demo');}),
     signed:async()=>{throw Error('External signing is disabled in this demo');},onTokenChain:async()=>{throw Error('On-chain transactions are disabled in this demo');},run,wallet:null};
   }
@@ -112,6 +138,7 @@
   dialog.append(form);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
  }
  document.addEventListener('DOMContentLoaded',()=>{
+  updateWalletButtons();
   const badge=document.createElement('div');badge.className='demo-badge';
   badge.textContent=`AXIORA DEMO · MARKET SNAPSHOT ${new Date(capturedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'})}`;
   badge.title='All trades, staking, fuel and rewards are simulated in this browser. Public aggregate stats are captured reference data.';
