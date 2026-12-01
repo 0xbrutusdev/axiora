@@ -16,6 +16,9 @@ test('runtime serves captured data locally, blocks production requests and expos
  const markets=await context.fetch('/api/markets').then(r=>r.json());assert.equal(markets.data.length,49);assert.equal(requests.length,0);
  const health=await context.fetch('/demo-engine/health').then(r=>r.json());assert.equal(health.data.network,'paper');assert.equal(health.data.token.chainId,31337);
  await context.fetch('/api/candles?symbol=HYPE&interval=1h');assert.equal(requests[0][0],'/data/candles-HYPE-1h.json');
+ await context.fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'candleSnapshot'})});
+ await context.fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'metaAndAssetCtxs',dex:'xyz'})});
+ await assert.rejects(context.fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'order'})}),/External/);
  await assert.rejects(context.fetch('https://engine-production-d9a23d08.up.railway.app/health'),/External/);
  await assert.rejects(context.fetch('https://rpc.elysium.kinetiq.xyz',{method:'POST'}),/External/);
  await assert.rejects(context.fetch('/anything',{method:'POST'}),/writes/);

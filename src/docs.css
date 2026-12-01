@@ -12,19 +12,27 @@
 .docs-shell{position:relative;z-index:1}.doc-sidebar-title{font:11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:#d2dfd5;margin:3px 10px 24px}
 .docs-header{position:sticky;top:0;z-index:30;min-height:72px;display:flex;align-items:center;gap:40px;padding:12px 32px;background:#0d211afc;border-bottom:1px solid #9db6a54d;backdrop-filter:blur(12px);color:#fbfcf7}
 .docs-header-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;font:600 27px/1 Onest,Arial,sans-serif;letter-spacing:.12em}
-.docs-header-nav{display:flex;align-items:center;gap:28px;align-self:stretch}.docs-header-nav a{display:flex;align-items:center;padding:0 4px;border-bottom:1px solid transparent;font:11px/1.5 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:#d2dfd5}
+.docs-header-nav{display:flex;align-items:center;gap:28px;align-self:stretch}.docs-header-nav a{display:flex;align-items:center;padding:0 4px;border-bottom:1px solid transparent;font:14px/1.5 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:#d2dfd5}
 .docs-header-nav a:hover,.docs-header-nav a[aria-current]{color:#d7f7a7;border-bottom-color:#d7f7a7}
 .docs-header-actions{display:flex;align-items:center;gap:22px;margin-left:auto}.docs-x-link{display:flex;align-items:center;justify-content:center;min-height:36px}
-.docs-header-ca{padding:5px 10px;border:1px solid #b8caaa66;border-radius:4px;font:11px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.docs-wallet-button{padding:10px 16px;border:1px solid #b8caaa99;border-radius:4px;background:#173a2b;color:#fbfcf7;font:11px/1.5 ui-monospace,monospace!important;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.docs-header-ca{padding:5px 10px;border:1px solid #b8caaa66;border-radius:4px;font:14px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.docs-wallet-button{padding:10px 16px;border:1px solid #b8caaa99;border-radius:4px;background:#173a2b;color:#fbfcf7;font:14px/1.5 ui-monospace,monospace!important;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .docs-wallet-button:hover{background:#244c35}.doc-search{box-shadow:0 2px 6px #18432b05}.doc-diagram{background:linear-gradient(145deg,#173a2b,#10251c)}
 .doc-cards a{box-shadow:0 3px 12px #19442a05}.doc-skip{z-index:50}.doc-skip:focus{top:12px}
 @media(max-width:1000px){.docs-header{gap:24px;padding:12px 24px}.docs-header-nav{gap:20px}.docs-header-actions{gap:16px}.docs-header-ca{display:none}}
-@media(max-width:640px){.docs-header{flex-wrap:wrap;gap:12px 20px;padding:12px 20px 0;min-height:106px}.docs-header-brand{font-size:21px;gap:7px}.docs-header-mark{width:28px;height:28px}.docs-header-actions{gap:14px}.docs-wallet-button{font-size:10px!important;padding:8px 10px;letter-spacing:.06em}.docs-x-link{display:none}.docs-header-nav{order:3;flex-basis:100%;gap:26px;height:37px}.docs-header-nav a{padding:0 3px 11px}.doc-sidebar{top:0;max-height:none}.doc-sidebar-title{margin:0 0 16px}.docs-atmosphere{opacity:.01}}
+@media(max-width:640px){.docs-header{flex-wrap:wrap;gap:12px 20px;padding:12px 20px 0;min-height:106px}.docs-header-brand{font-size:21px;gap:7px}.docs-header-mark{width:28px;height:28px}.docs-header-actions{gap:14px}.docs-wallet-button{font-size:14px!important;padding:8px 10px;letter-spacing:.06em}.docs-x-link{display:none}.docs-header-nav{order:3;flex-basis:100%;gap:26px;height:37px}.docs-header-nav a{padding:0 3px 11px}.doc-sidebar{top:0;max-height:none}.doc-sidebar-title{margin:0 0 16px}.docs-atmosphere{opacity:.01}}
 
 .docs-header-mark{display:block;width:34px;height:34px;flex-shrink:0;background:currentColor;mask:url(/brand/axiora-mark.svg) center/contain no-repeat;-webkit-mask:url(/brand/axiora-mark.svg) center/contain no-repeat}@media(max-width:640px){.docs-header-mark{width:28px;height:28px}}
 
 html:has(body.docs-page){background:#0b1814;color-scheme:dark}
+
+/* Keep documentation type compact while preserving the page hierarchy. */
+.docs-page{font-size:15px;line-height:1.75}
+.doc-intro h1{font-size:clamp(38px,3.8vw,58px)}
+.doc-section h2{font-size:28px}
+.doc-intro-copy>p,.doc-section:not(.doc-intro) p,.doc-section li{line-height:1.8}
+@media(max-width:850px){.doc-intro h1{font-size:44px}.doc-section h2{font-size:25px}}
+@media(max-width:640px){.doc-intro h1{font-size:40px}.doc-section h2{font-size:24px}}
 
 /* Match the site's shared horizontal content rhythm. */
 .docs-shell{width:calc(100% - 2 * var(--ax-min-gutter));max-width:var(--ax-content-max);padding-inline:0}

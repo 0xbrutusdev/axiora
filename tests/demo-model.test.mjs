@@ -30,6 +30,16 @@ test('put has negative delta, expiry settles and cannot lose beyond budget',()=>
  advance(8);model.settle();const settled=model.snapshot().positions[0];
  assert.equal(settled.status,'closed');assert.equal(settled.closeReason,'expiry');assert.equal(settled.pnl,-150);assert.equal(model.snapshot().usdc,9850);
 });
+test('live market marks update open-position value and closing price',()=>{
+ const {model,config}=fixture(),p=model.open(order);
+ assert.equal(model.updateMarketMarks({HYPE:45}),true);
+ assert.equal(config.markets[0].mark,45);
+ assert.equal(p.lastMark,45);
+ assert.equal(p.pnl,p.units*option('call',45,p.strike,7/365,p.vol).price-p.budget-p.fees);
+ model.close(p.id);
+ assert.equal(model.snapshot().positions[0].lastMark,45);
+ assert.equal(model.updateMarketMarks({HYPE:0}),false);
+});
 test('validates disconnected, invalid and unaffordable orders without changing balances',()=>{
  const {model}=fixture();const before=JSON.stringify(model.snapshot());
  for(const change of [{budget:NaN},{budget:Infinity},{budget:-5},{budget:10001},{moneyness:1.3},{days:31},{days:-1},{expiry:0},{leverage:50},{margin:'other'},{side:'sell'}])assert.throws(()=>model.open({...order,...change}));

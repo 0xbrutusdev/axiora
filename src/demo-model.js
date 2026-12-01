@@ -36,6 +36,25 @@
    subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},
    snapshot:()=>state,account,
    reload(){state=read(storage);for(const listener of listeners)listener();},
+   updateMarketMarks(updates){
+    let changed=false;
+    for(const market of markets){
+     const mark=updates?.[market.symbol];
+     if(Number.isFinite(mark)&&mark>0&&market.mark!==mark){market.mark=mark;changed=true;}
+    }
+    if(!changed)return false;
+    const time=now();
+    for(const p of state.positions)if(p.status==='open'){
+     const market=markets.find(item=>item.symbol===p.symbol);
+     if(!market)continue;
+     p.lastMark=market.mark;
+     const quote=option(p.side,market.mark,p.strike,Math.max(0,(p.expiry-time)/YEAR),p.vol);
+     p.held=p.units*quote.delta;
+     p.pnl=Math.max(-p.budget,p.units*quote.price-p.budget-p.fees);
+    }
+    for(const listener of listeners)listener();
+    return true;
+   },
    connect(){mutate(s=>{s.connected=true;});},disconnect(){mutate(s=>{s.connected=false;});},
    open(request){requireUser();const market=markets.find(m=>m.symbol===request.symbol);if(!market)throw Error('Choose a market');
     positive(request.budget);if(!['call','put'].includes(request.side))throw Error('Choose call or put');

@@ -30,7 +30,7 @@ npm run check
 
 This is a **public-build interface fork**, not the original React/Next.js source repository. `reference/dist` preserves the captured public build; `scripts/build.mjs` applies narrow, checked adapters. Editable independent code lives in `src/`. The public engine source was inspected only to understand response types.
 
-Market prices, candles, volatility and public aggregate stats are **snapshots**, not a live feed. The badge identifies the capture date. Position P&L is a simplified Black-Scholes simulation on a fixed captured mark; it is not the reference's delta-hedging execution engine. Wallet connection reads public accounts through injected EIP-1193 providers. Trading, balances, staking and fuel remain a local simulation; no rebalance worker, actual fees/funding, token contracts, wallet signing, Hyperliquid trading, withdrawals or real rewards are implemented. The demo has no backend and no real wallet access. A same-origin content security policy blocks network access to the original engine and chain RPC services.
+Mark prices for all 49 supported markets stream from Hyperliquid. The selected market also receives live candles, 24-hour change, funding, volume and open-interest updates. Captured snapshots remain as fallback data; implied volatility and public aggregate stats are still reference snapshots. The badge identifies live-feed status. Position P&L is a simplified Black-Scholes simulation using the latest available mark; it is not the reference's delta-hedging execution engine. Wallet connection reads public accounts through injected EIP-1193 providers. Trading, balances, staking and fuel remain a local simulation; no rebalance worker, token contracts, wallet signing, Hyperliquid trading, withdrawals or real rewards are implemented. The demo has no backend and no real wallet access. The content security policy permits only the public Hyperliquid market stream; it blocks network access to the original engine and chain RPC services.
 
 The original share action opens a local position-details dialog; positions are not published as public share links. The original docs and public external links retain their reference destinations. Reference screenshots and mobile visual QA remain unverified because browser automation was unavailable in this environment.
 
@@ -46,6 +46,6 @@ The original share action opens a local position-details dialog; positions are n
 - `tests/`: model accounting, validation, expiry and persistence tests.
 - `dist/`: deployable static output.
 
-To refresh public market snapshots, run `npm run capture:data`, then build again. Existing demo positions retain their entry values. Preserve the reference snapshot when changing adapters; incompatible upstream chunks intentionally fail the build.
+To refresh fallback market snapshots, run `npm run capture:data`, then build again. Existing demo positions retain their entry values. Preserve the reference snapshot when changing adapters; incompatible upstream chunks intentionally fail the build.
 
 The reference branding and public assets remain attributable to Yutori. Review rights before redistributing or using the branding for a production product.

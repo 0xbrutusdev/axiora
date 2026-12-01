@@ -8,7 +8,7 @@ await cp('reference/dist',root,{recursive:true});
 await mkdir('dist/fork',{recursive:true});
 await cp('data','dist/data',{recursive:true});
 await cp('src/brand','dist/brand',{recursive:true});
-for(const name of ['demo-model.js','wallet.js','market-menu.js','runtime.js','fork.css','docs.css','docs.js','app.css'])await cp(`src/${name}`,`dist/fork/${name}`);
+for(const name of ['demo-model.js','wallet.js','market-menu.js','runtime.js','live-market-data.js','fork.css','docs.css','docs.js','app.css'])await cp(`src/${name}`,`dist/fork/${name}`);
 const seed={};for(const name of ['markets','health','treasury','stats','capture'])seed[name]=JSON.parse(await readFile(`data/${name}.json`,'utf8'));
 seed.vol={};for(const market of seed.markets.data){try{seed.vol[market.symbol]=JSON.parse(await readFile(`data/vol-${encodeURIComponent(market.symbol)}.json`,'utf8')).data??[];}catch{seed.vol[market.symbol]=[];}}
 await writeFile('dist/fork/seed.js','window.__YUTORI_DATA__='+JSON.stringify(seed).replaceAll('<','\\u003c')+';');
@@ -31,9 +31,9 @@ for(const file of await walk(root)){
   source=source.replace('await p.open({symbol:e.symbol','await p.open({demoVol:n.vol,symbol:e.symbol');
  }
  if(file.endsWith('index.html')){
-  const injection='<link rel="stylesheet" href="/fork/fork.css"><script src="/fork/seed.js"></script><script src="/fork/demo-model.js"></script><script src="/fork/wallet.js"></script><script src="/fork/runtime.js"></script><script src="/fork/market-menu.js" defer></script>';
+  const injection='<link rel="stylesheet" href="/fork/fork.css"><script src="/fork/seed.js"></script><script src="/fork/demo-model.js"></script><script src="/fork/wallet.js"></script><script src="/fork/runtime.js"></script><script src="/fork/live-market-data.js"></script><script src="/fork/market-menu.js" defer></script>';
   // Meta CSP also applies when served by a plain static host.
-  const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' \'unsafe-eval\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\' data:; connect-src \'self\'; frame-src \'self\'; worker-src \'self\' blob:; object-src \'none\'; base-uri \'self\'; form-action \'self\'">';
+  const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' \'unsafe-eval\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\' data:; connect-src \'self\' https://api.hyperliquid.xyz wss://api.hyperliquid.xyz; frame-src \'self\'; worker-src \'self\' blob:; object-src \'none\'; base-uri \'self\'; form-action \'self\'">';
   source=source.replace('<head>','<head>'+csp+injection);
   source=source.replace(/<link[^>]+rel="canonical"[^>]*>/g,'');
  }

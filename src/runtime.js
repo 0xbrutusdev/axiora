@@ -1,7 +1,7 @@
 (function () {
  'use strict';
  const seed=window.__YUTORI_DATA__;
- const capturedAt=Date.parse(seed.capture.capturedAt),realFetch=window.fetch.bind(window);
+ const realFetch=window.fetch.bind(window);
  const priceUsd=seed.health.data.token.priceUsd;
  function volatility(symbol,expiry){
   const rows=seed.vol[symbol]??[];
@@ -26,12 +26,19 @@
   }
  }
  const token={...seed.health.data.token,chainId:31337,addresses:{...seed.health.data.token.addresses,chainId:31337,token:null,vault:null,fuel:null,flywheel:null,stream:null,symbol:"AXR",testToken:true}};
- // Keep engine hooks and all background reads on this origin.
+ // Keep engine hooks on this origin; allow only read-only Hyperliquid market requests.
  window.fetch=async function(input,options){
   const url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.origin);
   const method=String(options?.method??input?.method??'GET').toUpperCase();
   const json=(data,status=200)=>Promise.resolve(new Response(JSON.stringify({data}),{status,headers:{'content-type':'application/json'}}));
-  if(url.origin!==location.origin)throw Error('External requests are disabled in this demo fork');
+  let liveMarketRequest=false;
+  if(url.origin==='https://api.hyperliquid.xyz'&&url.pathname==='/info'&&method==='POST'){
+   if(typeof options?.body!=='string')throw Error('Live market requests must use a JSON read-only market body');
+   let payload;
+   try{payload=JSON.parse(options.body);}catch(error){throw Error(`Invalid live market request: ${error.message}`);}
+   liveMarketRequest=payload.type==='candleSnapshot'||payload.type==='metaAndAssetCtxs';
+  }
+  if(url.origin!==location.origin&&!liveMarketRequest)throw Error('External requests are disabled in this demo fork');
   if(url.pathname==='/api/markets')return json(seed.markets.data);
   if(url.pathname==='/api/candles'||url.pathname==='/api/vol'){
    const symbol=url.searchParams.get('symbol');
@@ -53,7 +60,7 @@
     default:return json(null,404);
    }
   }
-  if(method!=='GET'&&method!=='HEAD')throw Error('Network writes are disabled in demo mode');
+  if(method!=='GET'&&method!=='HEAD'&&!liveMarketRequest)throw Error('Network writes are disabled in demo mode');
   return realFetch(input,options);
  };
  function useStore(React){
@@ -139,9 +146,42 @@
  }
  document.addEventListener('DOMContentLoaded',()=>{
   updateWalletButtons();
+  if(location.pathname!=='/docs'){
+   function initSectionMenu(){
+    const sections=document.querySelector('.ax-app-shell header nav[aria-label="Sections"]'),header=sections?.parentElement;
+    const walletButton=[...(header?.querySelectorAll('button')??[])].find(button=>/connect wallet/i.test(button.textContent));
+    if(!sections||!header||!walletButton?.parentElement)return false;
+    const existing=document.querySelector('.ax-mobile-nav-toggle');
+    if(existing?.getAttribute('aria-controls')===sections.id)return true;
+    existing?.remove();
+    sections.id='ax-sections-menu';
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='ax-mobile-nav-toggle';toggle.setAttribute('aria-controls',sections.id);toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');
+    toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    walletButton.parentElement.insertBefore(toggle,walletButton);
+    const setOpen=(open,restoreFocus=false)=>{header.toggleAttribute('data-section-menu-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');if(restoreFocus)toggle.focus();};
+    toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+    sections.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false);});
+    header.addEventListener('keydown',event=>{if(event.key==='Escape'&&header.hasAttribute('data-section-menu-open'))setOpen(false,true);});
+    document.addEventListener('click',event=>{if(header.hasAttribute('data-section-menu-open')&&!header.contains(event.target))setOpen(false);});
+    window.addEventListener('resize',()=>{if(innerWidth>700)setOpen(false);});
+    return true;
+   }
+   let settleTimer;
+   const observer=new MutationObserver(()=>{if(initSectionMenu()&&!settleTimer)settleTimer=setTimeout(()=>observer.disconnect(),2000);});
+   observer.observe(document.documentElement,{childList:true,subtree:true});
+   if(initSectionMenu())settleTimer=setTimeout(()=>observer.disconnect(),2000);
+  }
   const badge=document.createElement('div');badge.className='demo-badge';
-  badge.textContent=`AXIORA DEMO · MARKET SNAPSHOT ${new Date(capturedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'})}`;
-  badge.title='All trades, staking, fuel and rewards are simulated in this browser. Public aggregate stats are captured reference data.';
+  function updateBadge(event){
+   const liveStatus=event?.detail?.status??window.AxioraLiveMarkets?.status;
+   badge.textContent=liveStatus==='live'?'AXIORA DEMO · LIVE MARKETS · HYPERLIQUID':liveStatus==='reconnecting'?'AXIORA DEMO · LIVE FEED RECONNECTING':liveStatus==='error'||liveStatus==='unavailable'?'AXIORA DEMO · MARKET FEED UNAVAILABLE':'AXIORA DEMO · CONNECTING LIVE MARKETS';
+   if(event?.detail?.chartError)badge.textContent+=' · CHART DELAYED';
+   if(event?.detail?.metricsError)badge.textContent+=' · STATS DELAYED';
+   badge.title='Market prices, active-market statistics, and chart candles stream from Hyperliquid. Trades, balances, staking, and rewards remain simulated; public aggregate stats are captured reference data.';
+  }
+  window.addEventListener('axiora:live-status',updateBadge);
+  updateBadge();
   document.body.append(badge);
+  new MutationObserver(()=>{if(!badge.isConnected)document.body.append(badge);}).observe(document.body,{childList:true});
  });
 })();
