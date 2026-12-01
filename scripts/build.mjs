@@ -41,5 +41,7 @@ for(const file of await walk(root)){
 }
 if(hooks!==1||balances!==1)throw Error(`Expected one engine and balance patch; got ${hooks}, ${balances}`);
 await writeFile('dist/docs/index.html',renderDocs());
+for(const [source,target] of [['favicon.svg','favicon.svg'],['favicon.ico','favicon.ico'],['icon-16.png','favicon-16x16.png'],['icon-32.png','favicon-32x32.png'],['icon-180.png','apple-icon-180x180.png'],['icon-192.png','android-icon-192x192.png'],['icon-512.png','android-icon-512x512.png']])await cp('src/brand/'+source,'dist/'+target);
+await writeFile('dist/manifest.json',JSON.stringify({name:'AXIORA',short_name:'AXIORA',description:'Perp-powered options. Define your risk. Keep the upside.',start_url:'/',display:'standalone',background_color:'#f0f4e9',theme_color:'#103c2d',icons:[{src:'/android-icon-192x192.png?v=axr-2',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/android-icon-512x512.png?v=axr-2',sizes:'512x512',type:'image/png',purpose:'any'}]},null,2));
 await writeFile('dist/_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n');
 console.log(`Built five routes, ${seed.markets.data.length} markets, isolated engine, and captured animations.`);

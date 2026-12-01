@@ -14,9 +14,11 @@ export function brand(source, file) {
  source=source.replace('onClick:()=>{navigator.clipboard.writeText(o.addresses.token),r(!0),setTimeout(()=>r(!1),1500)},children:n?"Copied":"Copy CA"','disabled:!0,children:"CA: coming soon"');
  // The original reference palette appears in CSS variables and canvas configuration.
  for(const [from,to] of [['#f4e6cf','#f4f3e9'],['#192e49','#103c2d'],['#193044','#103c2d'],['#a8432a','#237747'],['#0e1f33','#061d16']]) source=source.replaceAll(from,to);
+ source=source.replace(/\/favicon\.ico(?:\?favicon\.[a-z0-9.]+\.ico)?/g,'/favicon.ico?v=axr-2');
+ source=source.replace(/\/(favicon-(?:16x16|32x32)\.png|apple-icon-180x180\.png)(?!\?)/g,'/$1?v=axr-2');
  if(file.endsWith('.html')) {
   source=source.replace(/<link[^>]+rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*>/g,'');
-  source=source.replace('<head>','<head><link rel="icon" type="image/svg+xml" href="/brand/axiora-mark.svg"><meta name="twitter:site" content="@axiorfi">');
+  source=source.replace('<head>','<head><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=axr-2"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=axr-2"><link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png?v=axr-2"><meta name="twitter:site" content="@axiorfi">');
  }
  return updateAppBackgrounds(updateLanding(source,file),file);
 }
