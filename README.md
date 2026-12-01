@@ -22,7 +22,7 @@ npm run check
 
 The repository includes `vercel.json` with the install, build, and output settings. In Vercel, use the repository root (`./`) and the **Other** framework preset. The project requires Node.js 22 or newer.
 
-The public token contract address is an optional build-time setting. In **Project Settings → Environment Variables**, add `NEXT_PUBLIC_AXR_CONTRACT_ADDRESS` with the official EVM address (`0x` plus 40 hexadecimal characters). Select **Production** and, if desired, **Preview**. Redeploy after adding or changing it; the static site embeds the address during the build. It is intentionally public, so never put secrets in this variable. When unset, the site continues to show “CA: coming soon.”
+The public token contract address is set to the current AXR address by default. To override it, add `NEXT_PUBLIC_AXR_CONTRACT_ADDRESS` in **Project Settings → Environment Variables** with the official EVM address (`0x` plus 40 hexadecimal characters). Select **Production** and, if desired, **Preview**. Redeploy after changing it; the static site embeds the address during the build. It is intentionally public, so never put secrets in this variable.
 
 For a local build in PowerShell:
 

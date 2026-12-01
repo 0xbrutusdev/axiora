@@ -2,7 +2,8 @@ import {renderDocs} from '../src/docs.mjs';
 import {brand} from '../src/brand.mjs';
 import {cp,mkdir,readFile,writeFile,readdir,stat} from 'node:fs/promises';
 import path from 'node:path';
-const contractAddress=(process.env.NEXT_PUBLIC_AXR_CONTRACT_ADDRESS??'').trim();
+const configuredContractAddress=(process.env.NEXT_PUBLIC_AXR_CONTRACT_ADDRESS??'').trim();
+const contractAddress=configuredContractAddress||'0xdd7Bc45a26eC3cf15B3fd28a0666Be9b3688a50A';
 if(contractAddress&&!/^0x[a-fA-F0-9]{40}$/.test(contractAddress))throw Error('NEXT_PUBLIC_AXR_CONTRACT_ADDRESS must be an EVM address with 0x followed by 40 hexadecimal characters');
 function renderConfiguredDocs(address){
  let html=renderDocs();
