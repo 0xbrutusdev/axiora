@@ -14,7 +14,7 @@
  const notify=()=>{for(const fn of listeners)fn();};
  model.subscribe(notify);
  window.addEventListener('storage',e=>{if(e.key===window.YutoriDemoModel.KEY)model.reload();});
- const token={...seed.health.data.token,chainId:31337,addresses:{...seed.health.data.token.addresses,chainId:31337,testToken:true}};
+ const token={...seed.health.data.token,chainId:31337,addresses:{...seed.health.data.token.addresses,chainId:31337,token:null,vault:null,fuel:null,flywheel:null,stream:null,symbol:"AXR",testToken:true}};
  // Keep engine hooks and all background reads on this origin.
  window.fetch=async function(input,options){
   const url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.origin);
@@ -60,7 +60,7 @@
   return new Promise(resolve=>{
    const previous=document.activeElement,dialog=document.createElement('dialog');
    dialog.id='demo-wallet';dialog.className='demo-wallet';
-   dialog.innerHTML='<form method="dialog"><button class="demo-close" aria-label="Close wallet dialog">×</button><span class="demo-eyebrow">YUTORI · INTERFACE FORK</span><h2>Room to explore.</h2><p>Connect a demo wallet to try the terminal, staking, and engine fuel.</p><div class="demo-wallet-balance"><span>Demo USDC</span><strong>$10,000</strong><span>Demo $YTR</span><strong>1,000,000</strong></div><button type="button" class="demo-connect">Connect demo wallet <span>↗</span></button><small>Browser-local balances. No wallet signature or real funds.</small></form>';
+   dialog.innerHTML='<form method="dialog"><button class="demo-close" aria-label="Close wallet dialog">×</button><span class="demo-eyebrow">AXIORA · DEMO</span><h2>Room to explore.</h2><p>Connect a demo wallet to try the terminal, staking, and engine fuel.</p><div class="demo-wallet-balance"><span>Demo USDC</span><strong>$10,000</strong><span>Demo $AXR</span><strong>1,000,000</strong></div><button type="button" class="demo-connect">Connect demo wallet</button><small>Browser-local balances. No wallet signature or real funds.</small></form>';
    document.body.append(dialog);
    const close=()=>{dialog.remove();previous?.focus();resolve();};
    dialog.addEventListener('close',close,{once:true});
@@ -108,7 +108,7 @@
  }
  document.addEventListener('DOMContentLoaded',()=>{
   const badge=document.createElement('div');badge.className='demo-badge';
-  badge.textContent=`DEMO FORK · MARKET SNAPSHOT ${new Date(capturedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'})}`;
+  badge.textContent=`AXIORA DEMO · MARKET SNAPSHOT ${new Date(capturedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'})}`;
   badge.title='All trades, staking, fuel and rewards are simulated in this browser. Public aggregate stats are captured reference data.';
   document.body.append(badge);
  });

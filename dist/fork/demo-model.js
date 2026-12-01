@@ -1,7 +1,7 @@
 /* Independent browser-local simulation. No wallet provider or network writes. */
 (function (root) {
  'use strict';
- const DAY=86400000,YEAR=365*DAY,KEY='yutori.fork.demo.v1';
+ const DAY=86400000,YEAR=365*DAY,KEY='AXIORA.fork.demo.v1';
  const USER='0x000000000000000000000000000000000000de00';
  const initial=()=>({version:1,connected:false,positions:[],usdc:10000,ytr:1000000,hype:10,staked:0,fuel:100000,rewardsHype:0.125,exit:null});
  function read(storage){
@@ -62,9 +62,9 @@
    },
    close(id){requireUser();const p=state.positions.find(p=>p.id===id);if(!p)throw Error('Position not found');if(p.status!=='open')return;mutate(s=>closePosition(s,s.positions.find(p=>p.id===id),'manual',now()));},
    settle(){const time=now();if(!state.positions.some(p=>p.status==='open'&&p.expiry<=time))return;mutate(s=>{for(const p of s.positions)if(p.status==='open'&&p.expiry<=time)closePosition(s,p,'expiry',time);});},
-   depositFuel(value){requireUser();positive(value);if(value>state.ytr)throw Error('Not enough demo $YTR');mutate(s=>{s.ytr-=value;s.fuel+=value;});},
+   depositFuel(value){requireUser();positive(value);if(value>state.ytr)throw Error('Not enough demo $AXR');mutate(s=>{s.ytr-=value;s.fuel+=value;});},
    withdrawFuel(value){requireUser();positive(value);if(value>state.fuel)throw Error('Not enough fuel');mutate(s=>{s.fuel-=value;s.ytr+=value;});},
-   stake(value){requireUser();positive(value);if(state.exit)throw Error('Complete the pending exit first');if(value>state.ytr)throw Error('Not enough demo $YTR');mutate(s=>{s.ytr-=value;s.staked+=value;});},
+   stake(value){requireUser();positive(value);if(state.exit)throw Error('Complete the pending exit first');if(value>state.ytr)throw Error('Not enough demo $AXR');mutate(s=>{s.ytr-=value;s.staked+=value;});},
    requestExit(value){requireUser();positive(value);if(state.exit)throw Error('An exit is already pending');if(value>state.staked)throw Error('Amount exceeds your stake');mutate(s=>{s.exit={tokens:value,readyAt:now()+7*DAY};});},
    withdrawStake(){requireUser();if(!state.exit||state.exit.readyAt>now())throw Error('The seven-day exit is not ready');mutate(s=>{s.ytr+=s.exit.tokens;s.staked-=s.exit.tokens;s.exit=null;});},
    claimRewards(){requireUser();if(!state.rewardsHype)throw Error('No rewards to claim');mutate(s=>{s.hype+=s.rewardsHype;s.rewardsHype=0;});},

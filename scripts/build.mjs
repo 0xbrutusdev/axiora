@@ -1,3 +1,4 @@
+import {brand} from '../src/brand.mjs';
 import {cp,mkdir,readFile,writeFile,readdir,stat} from 'node:fs/promises';
 import path from 'node:path';
 const root=path.resolve('dist');
@@ -5,6 +6,7 @@ await mkdir(root,{recursive:true});
 await cp('reference/dist',root,{recursive:true});
 await mkdir('dist/fork',{recursive:true});
 await cp('data','dist/data',{recursive:true});
+await cp('src/brand','dist/brand',{recursive:true});
 for(const name of ['demo-model.js','runtime.js','fork.css'])await cp(`src/${name}`,`dist/fork/${name}`);
 const seed={};for(const name of ['markets','health','treasury','stats','capture'])seed[name]=JSON.parse(await readFile(`data/${name}.json`,'utf8'));
 seed.vol={};for(const market of seed.markets.data){try{seed.vol[market.symbol]=JSON.parse(await readFile(`data/vol-${encodeURIComponent(market.symbol)}.json`,'utf8')).data??[];}catch{seed.vol[market.symbol]=[];}}
@@ -34,7 +36,7 @@ for(const file of await walk(root)){
   source=source.replace('<head>','<head>'+csp+injection);
   source=source.replace(/<link[^>]+rel="canonical"[^>]*>/g,'');
  }
- await writeFile(file,source);
+ await writeFile(file,brand(source,file));
 }
 if(hooks!==1||balances!==1)throw Error(`Expected one engine and balance patch; got ${hooks}, ${balances}`);
 await writeFile('dist/_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n');
