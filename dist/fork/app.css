@@ -1,24 +1,24 @@
 ﻿/* App-only palette: explicit specificity prevents the captured dark theme from winning. */
 .theme-terminal.ax-app-shell{
- --surface-scene:#194a36;--overlay-foreground:#f0f5e8;--accent:#c6eab5;--muted:#b8cfbc;--rule:#aed4b638;--wash:#b5df9f12;--loss:#f2a087;--gain:#b7e9a1;
- position:relative;isolation:isolate;background:#153f2f;color:#f0f5e8;color-scheme:dark;
+ --surface-scene:#10291f;--overlay-foreground:#fbfcf7;--accent:#d7f7a7;--muted:#d2dfd5;--rule:#9db6a54d;--wash:#c3d9b414;--loss:#ffb198;--gain:#c4f592;
+ position:relative;isolation:isolate;background:#0b1814;color:#fbfcf7;color-scheme:dark;
 }
-.ax-app-shell>.ax-app-atmosphere{position:fixed;inset:0;width:100%;height:100svh;border:0;pointer-events:none;z-index:0;opacity:.08}
+.ax-app-shell>.ax-app-atmosphere{position:fixed;inset:0;width:100%;height:100svh;border:0;pointer-events:none;z-index:0;opacity:.025}
 .ax-app-shell>header,.ax-app-shell>main,.ax-app-shell>div{position:relative;z-index:1}
-.ax-app-shell>header{background:#153e2ff5;backdrop-filter:blur(12px);border-bottom-color:var(--rule);color:var(--overlay-foreground)}
-.ax-app-shell>main{background:#153e2f80}
-.ax-app-shell [aria-label="Chart"]{background:#153e2fe8}
-.ax-app-shell [aria-label="Order ticket"]{background:#194733f5;min-height:100%}
-.ax-app-shell [aria-label="Get ready to trade"]{background:#20523b;border:1px solid #aed4b638;border-radius:10px;padding:18px}
-.ax-app-shell input:not([type="range"]),.ax-app-shell select{background:#103727;border-color:#a7cbb04d;color:var(--overlay-foreground);border-radius:4px}
-.ax-app-shell input::placeholder{color:#acc5b0}.ax-app-shell input[type="range"]{accent-color:#bee1a8}
-.ax-app-shell [role="listbox"],.ax-app-shell [role="menu"]{background:#1c4b35;box-shadow:0 12px 40px #061c2240}
-.ax-app-shell button:focus-visible,.ax-app-shell a:focus-visible,.ax-app-shell input:focus-visible,.ax-app-shell select:focus-visible{outline:2px solid #bee1a8;outline-offset:3px}
-body:has(.ax-app-shell){background:#153f2f;--overlay-scanline-opacity:0;--overlay-vignette-opacity:0;--overlay-grain-opacity:0}
+.ax-app-shell>header{background:#0d211afc;backdrop-filter:blur(12px);border-bottom-color:var(--rule);color:var(--overlay-foreground)}
+.ax-app-shell>main{background:#0d211a}
+.ax-app-shell [aria-label="Chart"]{background:#0d211a}
+.ax-app-shell [aria-label="Order ticket"]{background:#122d22;min-height:100%}
+.ax-app-shell [aria-label="Get ready to trade"]{background:#173a2b;border:1px solid #9db6a54d;border-radius:10px;padding:18px}
+.ax-app-shell input:not([type="range"]),.ax-app-shell select{background:#081a12;border-color:#9eb6a466;color:var(--overlay-foreground);border-radius:4px}
+.ax-app-shell input::placeholder{color:#b9ccbd}.ax-app-shell input[type="range"]{accent-color:#d7f7a7}
+.ax-app-shell [role="listbox"],.ax-app-shell [role="menu"]{background:#173a2b;box-shadow:0 12px 40px #0006}
+.ax-app-shell button:focus-visible,.ax-app-shell a:focus-visible,.ax-app-shell input:focus-visible,.ax-app-shell select:focus-visible{outline:2px solid #d7f7a7;outline-offset:3px}
+body:has(.ax-app-shell){background:#0b1814;--overlay-scanline-opacity:0;--overlay-vignette-opacity:0;--overlay-grain-opacity:0}
 body:has(.ax-app-shell) .crt-scanlines,body:has(.ax-app-shell) .crt-vignette,body:has(.ax-app-shell) .crt-grain{display:none}
-@media(max-width:700px){.ax-app-shell>.ax-app-atmosphere{opacity:.05}.ax-app-shell>header{background:#153e2ff5;backdrop-filter:blur(6px)}.ax-app-shell [aria-label="Order ticket"]{background:#194733f5}}
+@media(max-width:700px){.ax-app-shell>.ax-app-atmosphere{opacity:.015}.ax-app-shell>header{background:#0d211afc;backdrop-filter:blur(6px)}.ax-app-shell [aria-label="Order ticket"]{background:#122d22}}
 
-html:has(.ax-app-shell){background:#153f2f;color-scheme:dark}
+html:has(.ax-app-shell){background:#0b1814;color-scheme:dark}
 
 /* Constrain the app content while retaining the edge-to-edge atmosphere. */
 .ax-app-shell>header{padding-inline:var(--ax-page-inset)}
@@ -26,3 +26,10 @@ html:has(.ax-app-shell){background:#153f2f;color-scheme:dark}
 .ax-app-shell>div{max-width:var(--ax-content-max)}
 .ax-app-shell>main:has(>[aria-label="Chart"]){max-width:var(--ax-content-max);margin-block:24px 40px;border:1px solid var(--rule)}
 @media(max-width:700px){.ax-app-shell>main:has(>[aria-label="Chart"]){margin-block:18px 28px}.ax-app-shell [aria-label="Order ticket"]{padding:16px}.ax-app-shell [aria-label="Get ready to trade"]{padding:14px}}
+
+/* Use readable metadata sizes and opaque surfaces for the trading workspace. */
+.ax-app-shell :is(.text-xs,.text-sm,[class*="text-[0.6875rem]"]){font-size:14px;line-height:1.55}
+.ax-app-shell .font-mono{font-weight:500}
+.ax-app-shell [aria-label="Get ready to trade"]{color:#fbfcf7}
+.ax-app-shell [aria-label="Chart"] svg text{font-weight:500}
+.ax-app-shell input:not([type="range"]),.ax-app-shell select{font-weight:600;box-shadow:inset 0 0 0 1px #7f9b8826}

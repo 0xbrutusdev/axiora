@@ -45,18 +45,19 @@ a[href*="github.com"]{display:none!important}
 @media(max-width:600px){#hero.ax-hero{min-height:680px;max-height:960px}.ax-hero-copy{top:auto;bottom:125px;left:7%;right:7%;width:auto;transform:none}#hero .ax-hero-eyebrow{font-size:12px;margin-bottom:16px}#hero.ax-hero #hero-title{font-size:clamp(60px,14vw,84px);line-height:.98}#hero .ax-hero-summary{font-size:16px;margin:20px 0 22px}.ax-hero-actions{font-size:14px;gap:22px}.ax-trade-button{min-height:46px;padding:0 24px}.ax-market-strip{left:7%;right:7%;bottom:36px;gap:13px;font-size:12px}.ax-market-label{font-size:10px;max-width:70px}.ax-market-group{gap:23px;padding-right:23px}.ax-intro-mark{width:74vw}}
 @media(prefers-reduced-motion:reduce){.ax-market-track,.ax-intro-mark{animation:none}.ax-trade-button:hover{transform:none}}
 
-/* Wallet surface uses AXIORA's deeper emerald primary palette. */
-.wallet-picker{background:radial-gradient(ellipse at 100% 0%,#336849 0%,transparent 60%),linear-gradient(145deg,#20533b,#143d2d);color:#f0f5e8;border:1px solid #a6cfaa4d;border-radius:20px;box-shadow:0 28px 100px #061c2259;isolation:isolate;color-scheme:dark;padding:34px 32px 28px;width:min(440px,calc(100vw - 40px));overflow-x:hidden;overflow-y:auto;box-sizing:border-box}
-.wallet-picker::before{content:'';position:absolute;inset:0 0 auto;height:145px;border-radius:0 0 70% 40%;background:linear-gradient(145deg,transparent 30%,#b4e69012);pointer-events:none;z-index:-1}
-.wallet-picker::backdrop{background:#08261999;backdrop-filter:blur(7px)}
-.wallet-picker .wallet-brand{margin-bottom:20px;filter:drop-shadow(0 6px 12px #061c2233)}
-.wallet-picker h2{color:#f0f5e8;font-size:23px;margin:0 0 25px}
-.wallet-picker .demo-close{color:#bfd2bd}.wallet-picker .demo-close:hover{color:#f2fae9;background:#acd28c20}
-.wallet-picker .wallet-provider{color:#f0f5e8;background:#103b2ccc;border-color:#a6cfaa4d;box-shadow:0 2px 6px #061c2212;min-width:0;box-sizing:border-box}
-.wallet-picker .wallet-provider:hover{background:#285b3f;border-color:#bfdca099;box-shadow:0 4px 14px #061c2226}
-.wallet-picker .wallet-other{background:#3a6547;color:#e3eedb}
-.wallet-picker .wallet-disconnect{color:#c3d6ba;margin-top:16px;padding-bottom:0}.wallet-picker .wallet-disconnect:hover{color:#f0f5e8}
-.wallet-picker button:focus-visible{outline:2px solid #c6e5ad;outline-offset:3px}
+/* High-contrast wallet surface: ivory choices on a quiet emerald panel. */
+.wallet-picker{background:radial-gradient(ellipse at 100% 0%,#224733 0%,transparent 65%),#10251c;color:#fffef8;border:1px solid #9db68c73;border-radius:20px;box-shadow:0 28px 100px #0008;isolation:isolate;color-scheme:dark;padding:34px 32px 28px;width:min(440px,calc(100vw - 40px));overflow-x:hidden;overflow-y:auto;box-sizing:border-box}
+.wallet-picker::before{content:'';position:absolute;inset:0 0 auto;height:145px;border-radius:0 0 70% 40%;background:linear-gradient(145deg,transparent 30%,#e0f6c406);pointer-events:none;z-index:-1}
+.wallet-picker::backdrop{background:#04110bcc;backdrop-filter:blur(7px)}
+.wallet-picker .wallet-brand{margin-bottom:20px;filter:drop-shadow(0 6px 12px #0003)}
+.wallet-picker h2{color:#fffef8;font-size:24px;margin:0 0 25px;font-weight:600}
+.wallet-picker .demo-close{color:#e1ecd7}.wallet-picker .demo-close:hover{color:#fffef8;background:#b9da9b26}
+.wallet-picker .wallet-provider{color:#143827;background:#f3f6eb;border-color:#e0e9d2;box-shadow:0 2px 6px #0002;min-width:0;box-sizing:border-box}
+.wallet-picker .wallet-provider:hover{background:#d8edc2;border-color:#c5e0a9;box-shadow:0 4px 14px #0003}
+.wallet-picker .wallet-other{background:#d8e6ce;color:#264e34}
+.wallet-picker .wallet-disconnect{color:#e1ecd7;margin-top:16px;padding-bottom:0}.wallet-picker .wallet-disconnect:hover{color:#fffef8}
+.wallet-picker button:focus-visible{outline:2px solid #e0f6b9;outline-offset:3px}
+.wallet-picker .wallet-agreement{color:#dce8d3;font:400 14px/1.65 Onest,Arial,sans-serif;text-align:center;margin:24px 0 0;padding-top:18px;border-top:1px solid #a9bf9f40}
 
 /* A still closing image: no marquee, reveal animation, or background iframe. */
 .ax-static-footer{position:relative;min-height:640px;height:85svh;max-height:900px;overflow:hidden;isolation:isolate;background:#e1ecd5;color:#103c2d}
@@ -82,6 +83,6 @@ header.header-ink>div:has(>nav[aria-label="Primary"]){left:calc(var(--ax-page-in
 header.header-ink nav[aria-label="Primary"]>ul{gap:clamp(20px,2.3vw,44px)}
 header.header-ink nav[aria-label="Primary"]>ul>li{width:auto}
 header.header-ink>div[class*="right-"]:not([aria-hidden]),header.header-ink>button[class*="right-"]{right:var(--ax-page-inset)}
-.wallet-picker button.wallet-provider{height:54px;padding-inline:16px;font:500 14px/1.2 Onest,Arial,sans-serif}
+.wallet-picker button.wallet-provider{height:54px;padding-inline:16px;font:600 15px/1.2 Onest,Arial,sans-serif}
 .wallet-picker .demo-close{top:20px;right:20px}
 @media(max-width:700px){.ax-hero-copy{left:var(--ax-page-inset);right:var(--ax-page-inset);width:auto}.wallet-picker{padding:30px 24px 24px}}
