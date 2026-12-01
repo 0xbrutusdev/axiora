@@ -1,3 +1,4 @@
+import {updateFooter} from './footer.mjs';
 import {updateAppBackgrounds} from './app-background.mjs';
 import {updateLanding} from './landing.mjs';
 // Apply branding to HTML and hydrated chunks together so React retains identical markup.
@@ -20,5 +21,5 @@ export function brand(source, file) {
   source=source.replace(/<link[^>]+rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*>/g,'');
   source=source.replace('<head>','<head><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=axr-2"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=axr-2"><link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png?v=axr-2"><meta name="twitter:site" content="@axiorfi">');
  }
- return updateAppBackgrounds(updateLanding(source,file),file);
+ return updateFooter(updateAppBackgrounds(updateLanding(source,file),file),file);
 }

@@ -10,7 +10,7 @@ for(const file of await walk(root)){
  if(!/\.(html|css)$/.test(file))continue;
  const refs=[...text.matchAll(/(?:src|href)=["']([^"']+)["']/g),...text.matchAll(/url\(["']?([^\s"')]+)["']?\)/g)];
  for(const m of refs){const ref=m[1];if(/^(https?:|data:|blob:|mailto:|#|%23)/.test(ref)||ref.includes('favicon.ico?'))continue;
-  const url=ref.split('?')[0];if(!url)continue;
+  const url=ref.split(/[?#]/)[0];if(!url)continue;
   const p=url.startsWith('/')?path.join(root,url):path.resolve(path.dirname(file),url);
   try{await access(p);}catch{missing.add(path.relative(root,p));}
  }

@@ -70,3 +70,14 @@ body:has(.theme-terminal) .crt-scanlines{opacity:.025}body:has(.theme-terminal) 
 .wallet-picker .wallet-provider>small{color:#567343}.wallet-picker .wallet-other{background:#dce9d0;color:#3e6742}
 .wallet-picker .wallet-disconnect{color:#4b6b4d;margin-top:16px;padding-bottom:0}.wallet-picker .wallet-disconnect:hover{color:#16482e}
 .wallet-picker button:focus-visible{outline:2px solid #2e7c42;outline-offset:3px}
+
+/* A still closing image: no marquee, reveal animation, or background iframe. */
+.ax-static-footer{position:relative;min-height:640px;height:85svh;max-height:900px;overflow:hidden;isolation:isolate;background:#e1ecd5;color:#103c2d}
+.ax-footer-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-1}
+.ax-footer-copy{position:absolute;left:6.25%;right:6.25%;top:20%}
+.ax-footer-copy h2{max-width:70%;margin:0 0 32px;font-family:var(--font-shippori),Georgia,serif;font-size:clamp(54px,7vw,116px);font-weight:400;line-height:1.04;letter-spacing:-.05em}
+.ax-footer-copy .ax-trade-button:hover{transform:none}
+.ax-footer-links{position:absolute;left:6.25%;right:6.25%;bottom:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;font:14px/1.8 var(--font-onest),Arial,sans-serif}
+.ax-footer-links>div{display:flex;flex-direction:column;align-items:flex-start}.ax-footer-links h3{margin:0 0 12px;color:#52704f;font:11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}.ax-footer-links a:hover{text-decoration:underline;text-underline-offset:4px}
+#contact.ax-static-footer *,#contact.ax-static-footer::before,#contact.ax-static-footer::after{animation:none!important;transition:none!important}
+@media(max-width:700px){.ax-static-footer{height:auto;min-height:720px}.ax-footer-art{object-position:68% center;opacity:.7}.ax-footer-copy{left:7%;right:7%;top:14%}.ax-footer-copy h2{max-width:100%;font-size:clamp(48px,10vw,70px)}.ax-footer-links{left:7%;right:7%;bottom:42px;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;font-size:13px}}
