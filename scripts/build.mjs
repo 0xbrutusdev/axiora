@@ -5,7 +5,11 @@ await mkdir(root,{recursive:true});
 await cp('reference/dist',root,{recursive:true});
 await mkdir('dist/fork',{recursive:true});
 await cp('data','dist/data',{recursive:true});
-for(const name of ['demo-model.js','runtime.js','fork.css'])await cp(`src/${name}`,`dist/fork/${name}`);
+for(const name of ['demo-model.js','runtime.js','fork.css','landing.css','landing.js','sculpture.js','mark.svg','brand.css'])await cp(`src/${name}`,`dist/fork/${name}`);
+await cp('src/fonts','dist/fork/fonts',{recursive:true});
+await cp('src/typography.css','dist/fork/typography.css');
+await mkdir('dist/fork/vendor',{recursive:true});
+for(const [from,to] of [['three/build/three.module.js','three.js'],['three/build/three.core.js','three.core.js'],['gsap/dist/gsap.min.js','gsap.js'],['gsap/dist/ScrollTrigger.min.js','ScrollTrigger.js'],['lenis/dist/lenis.js','lenis.js']])await cp(`node_modules/${from}`,`dist/fork/vendor/${to}`);
 const seed={};for(const name of ['markets','health','treasury','stats','capture'])seed[name]=JSON.parse(await readFile(`data/${name}.json`,'utf8'));
 seed.vol={};for(const market of seed.markets.data){try{seed.vol[market.symbol]=JSON.parse(await readFile(`data/vol-${encodeURIComponent(market.symbol)}.json`,'utf8')).data??[];}catch{seed.vol[market.symbol]=[];}}
 await writeFile('dist/fork/seed.js','window.__YUTORI_DATA__='+JSON.stringify(seed).replaceAll('<','\\u003c')+';');
@@ -32,10 +36,12 @@ for(const file of await walk(root)){
   // Meta CSP also applies when served by a plain static host.
   const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' \'unsafe-eval\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\' data:; connect-src \'self\'; frame-src \'self\'; worker-src \'self\' blob:; object-src \'none\'; base-uri \'self\'; form-action \'self\'">';
   source=source.replace('<head>','<head>'+csp+injection);
+  source=source.replace('</head>','<link rel="stylesheet" href="/fork/brand.css"></head>');
   source=source.replace(/<link[^>]+rel="canonical"[^>]*>/g,'');
  }
  await writeFile(file,source);
 }
 if(hooks!==1||balances!==1)throw Error(`Expected one engine and balance patch; got ${hooks}, ${balances}`);
+await writeFile('dist/index.html',await readFile('src/landing.html','utf8'));
 await writeFile('dist/_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n');
 console.log(`Built five routes, ${seed.markets.data.length} markets, isolated engine, and captured animations.`);

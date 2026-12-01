@@ -4,7 +4,7 @@ A self-contained fork of the public interface at https://yutori.trade/, captured
 
 ## Run
 
-Requires Node.js 22+. No dependencies or install step.
+Requires Node.js 22+. Run `npm ci` before the first build. The Kyrion landing page uses self-hosted Three.js, GSAP/ScrollTrigger, and Lenis.
 
 ```sh
 npm run build

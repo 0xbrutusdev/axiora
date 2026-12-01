@@ -1,12 +1,13 @@
 import {readFile,readdir,access} from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
+import {spawnSync} from 'node:child_process';
 const root=path.resolve('dist'),missing=new Set();let scripts=0;
 async function walk(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=path.join(dir,e.name);out.push(...e.isDirectory()?await walk(p):[p]);}return out;}
 for(const file of await walk(root)){
  if(!/\.(html|css|js)$/.test(file))continue;
  const text=await readFile(file,'utf8');
- if(file.endsWith('.js')){new vm.Script(text,{filename:file});scripts++;}
+ if(file.endsWith('.js')){if(file.endsWith('vendor'+path.sep+'three.js')||file.endsWith('vendor'+path.sep+'three.core.js')){const result=spawnSync(process.execPath,['--check',file],{encoding:'utf8'});if(result.status!==0)throw Error(result.stderr);}else new vm.Script(text,{filename:file});scripts++;}
  if(!/\.(html|css)$/.test(file))continue;
  const refs=[...text.matchAll(/(?:src|href)=["']([^"']+)["']/g),...text.matchAll(/url\(["']?([^\s"')]+)["']?\)/g)];
  for(const m of refs){const ref=m[1];if(/^(https?:|data:|blob:|mailto:|#|%23)/.test(ref)||ref.includes('favicon.ico?'))continue;
