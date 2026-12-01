@@ -11,6 +11,7 @@ await cp('src/fonts','dist/fork/fonts',{recursive:true});
 await cp('src/typography.css','dist/fork/typography.css');
 for(const name of ['docs.css','docs.js'])await cp(`src/${name}`,`dist/fork/${name}`);
 for(const name of ['entrance.css','entrance.js'])await cp(`src/${name}`,`dist/fork/${name}`);
+for(const name of ['fonts.css','editorial.css'])await cp(`src/${name}`,`dist/fork/${name}`);
 await mkdir('dist/fork/vendor',{recursive:true});
 for(const [from,to] of [['three/build/three.module.js','three.js'],['three/build/three.core.js','three.core.js'],['gsap/dist/gsap.min.js','gsap.js'],['gsap/dist/ScrollTrigger.min.js','ScrollTrigger.js'],['lenis/dist/lenis.js','lenis.js']])await cp(`node_modules/${from}`,`dist/fork/vendor/${to}`);
 const seed={};for(const name of ['markets','health','treasury','stats','capture'])seed[name]=JSON.parse(await readFile(`data/${name}.json`,'utf8'));
@@ -39,7 +40,7 @@ for(const file of await walk(root)){
   // Meta CSP also applies when served by a plain static host.
   const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' \'unsafe-eval\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\' data:; connect-src \'self\'; frame-src \'self\'; worker-src \'self\' blob:; object-src \'none\'; base-uri \'self\'; form-action \'self\'">';
   source=source.replace('<head>','<head>'+csp+injection);
-  source=source.replace('</head>','<link rel="stylesheet" href="/fork/brand.css"></head>');
+  source=source.replace('</head>','<link rel="stylesheet" href="/fork/brand.css"><link rel="stylesheet" href="/fork/fonts.css"></head>');
   source=source.replace(/<link[^>]+rel="canonical"[^>]*>/g,'');
  }
  await writeFile(file,source);

@@ -1,0 +1,24 @@
+@font-face{font-family:KyrionSans;src:url('/fork/fonts/geist-regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:KyrionSans;src:url('/fork/fonts/geist-medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:KyrionSans;src:url('/fork/fonts/geist-semibold.woff2') format('woff2');font-style:normal;font-weight:600 900;font-display:swap}
+@font-face{font-family:KyrionEditorial;src:url('/fork/fonts/geist-serif.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:KyrionMono;src:url('/fork/fonts/geist-mono.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+:root,body,.theme-terminal,.theme-sheet{--font-onest:KyrionSans,Arial,sans-serif;--font-display:KyrionEditorial,Georgia,serif;--font-plex-mono:KyrionMono,monospace}
+body{font-family:KyrionSans,Arial,sans-serif;font-synthesis:none}
+button,input,select,textarea{font-family:KyrionSans,Arial,sans-serif}
+h1,h2{font-family:KyrionEditorial,Georgia,serif;font-weight:400;font-style:normal}
+em{font-family:inherit;font-weight:inherit;font-style:normal}
+.eyebrow,.section-meta,.chart-label,.chart-caption,.snapshot,.chart-top,.chart-axis,.quote-values span,.risk-axis,.risk-strike,.tag,.engine-layers article>span{font-family:KyrionSans,Arial,sans-serif}
+.ticker-item,.quote-values strong,.doc-section code,.doc-section pre,.theme-terminal .font-mono,.theme-sheet .font-mono{font-family:KyrionMono,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wordmark{font-family:KyrionEditorial,Georgia,serif;font-weight:400;letter-spacing:-.05em;text-transform:lowercase;font-size:34px}
+.wordmark svg{width:24px;height:24px}
+.theme-terminal .font-serif,.theme-terminal .font-display,.theme-sheet .font-serif,.theme-sheet .font-display{font-family:KyrionSans,Arial,sans-serif}
+header a[aria-label='yutori — home']::after{font-family:KyrionEditorial,Georgia,serif;font-weight:400;font-size:30px;letter-spacing:-.05em;text-transform:lowercase}
+.demo-wallet h2{font-family:KyrionEditorial,Georgia,serif}
+.docs-intro h1{font-family:KyrionEditorial,Georgia,serif;font-weight:400;font-size:clamp(54px,4.6vw,80px);letter-spacing:-.04em}
+.doc-section h2{font-family:KyrionEditorial,Georgia,serif;font-weight:400;font-size:36px;letter-spacing:-.025em}
+.docs-header .wordmark{font-size:34px}
+.docs-sidebar summary,.search kbd,.search input{font-family:KyrionSans,Arial,sans-serif}
+.entrance-brand{font-family:KyrionEditorial,Georgia,serif;font-size:34px;font-weight:400;letter-spacing:-.05em;text-transform:lowercase}
+.entrance-skip,.entrance-bottom{font-family:KyrionSans,Arial,sans-serif}
+@media(max-width:700px){.wordmark,.docs-header .wordmark{font-size:29px}.docs-intro h1{font-size:56px}.doc-section h2{font-size:32px}.entrance-brand{font-size:29px}}
